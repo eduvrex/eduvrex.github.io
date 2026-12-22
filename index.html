@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Vazquez</title>
+<meta name="description" content="Economics student at CU Boulder who builds software for data, markets and everyday tools. Five open-source projects: a life dashboard, an iOS training app, prediction-market research and two web apps.">
+<meta property="og:title" content="Eduardo Vazquez">
+<meta property="og:description" content="Economics student who builds software for data, markets and everyday tools.">
+<meta property="og:image" content="https://eduvrex.github.io/assets/personal-os-night.jpg">
+<meta property="og:url" content="https://eduvrex.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sky:light-dark(#4fb3e8,#0f2d4a);--sky-ink:light-dark(#10223a,#eaf4fb);
+  --bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef6);--muted:light-dark(#4b5d72,#9fb1c4);
+  --line:light-dark(#dbe6ef,#1f3450);--card:light-dark(#f3f8fc,#10223a);--accent:#ff7a1a;--accent-ink:#1a0d02}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* hero */
+.hero{background:var(--sky);color:var(--sky-ink);padding-top:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,64px)}
+nav b{font:600 19px Outfit,Inter,sans-serif}
+nav div{display:flex;gap:clamp(14px,2.5vw,28px)}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.top h1{font-size:clamp(44px,6.4vw,84px);font-weight:700;letter-spacing:-.02em}
+.lead{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:20px 0 0;max-width:30ch}
+.sub{margin:16px 0 0;max-width:46ch;opacity:.88}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stage{position:relative;padding-bottom:clamp(24px,5vw,56px)}
+.window{border-radius:14px;overflow:hidden;background:#0f2a1f;box-shadow:0 30px 60px -20px rgba(6,20,40,.55)}
+.window .bar{height:30px;background:#13241c;display:flex;gap:7px;align-items:center;padding-left:14px}
+.window .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.window .bar i+i{background:#febc2e}.window .bar i+i+i{background:#28c840}
+.phone{position:absolute;right:-2%;bottom:0;width:27%;border-radius:30px;border:7px solid #0d0f12;background:#0d0f12;overflow:hidden;box-shadow:0 30px 50px -16px rgba(6,20,40,.6)}
+.phone img{border-radius:22px}
+.figs{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,64px);padding-top:24px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.figs div{font-size:15px}
+.figs strong{display:block;font:700 clamp(30px,3.4vw,42px)/1.1 Outfit,Inter,sans-serif}
+
+/* work */
+.work h2,.about h2,.contact h2{font-size:clamp(34px,4vw,50px);font-weight:700;margin-bottom:clamp(20px,3vw,36px)}
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .pic{order:2}
+.pic figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.shot{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(16,34,58,.45)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.phones img{border-radius:22px;border:5px solid #0d0f12;background:#0d0f12}
+.proj h3{font-size:clamp(28px,3vw,38px);font-weight:600}
+.what{font-size:19px;margin:12px 0 0}
+.proj ul{margin:18px 0 0;padding-left:20px}
+.proj li{margin-bottom:8px}
+.proj li::marker{color:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.stack li{margin:0;font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;background:var(--card)}
+.meta{font-size:15px;color:var(--muted);margin:14px 0 0}
+.links{margin-top:20px;display:flex;flex-wrap:wrap;gap:20px}
+.links a{font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;padding-block:10px}
+
+/* about + contact */
+.about{background:var(--card)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 16px;max-width:62ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:24px}
+.skills b{display:block;font-family:Outfit,Inter,sans-serif;font-size:18px}
+.skills span{font-size:15px;color:var(--muted)}
+.contact{background:var(--sky);color:var(--sky-ink)}
+.contact p{font-size:clamp(19px,1.8vw,22px);margin:0 0 28px;max-width:40ch}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted)}
+
+@media(max-width:860px){
+  .top,.proj,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .proj:nth-of-type(even) .pic{order:0}
+  .phone{width:30%;right:2%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <b>Eduardo Vazquez</b>
+      <div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="top">
+      <div>
+        <h1>Eduardo Vazquez</h1>
+        <p class="lead">Economics student at CU Boulder who builds software for data, markets and everyday tools.</p>
+        <p class="sub">Most of what's below started as a problem in my own week: a dashboard I run my life from, a training app I lift with, and research into whether prediction markets price things correctly.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn" href="https://github.com/eduvrex">GitHub</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="window"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="assets/personal-os-night.jpg" width="1600" height="711" alt="Personal OS home dashboard with goals, daily rhythm, captures and journal panels">
+        </div>
+        <div class="phone"><img src="assets/adaptive-rir-today.jpg" width="640" height="1391" alt="Adaptive RIR Today screen showing an Upper A session with prescribed weights"></div>
+      </div>
+    </div>
+    <div class="figs">
+      <div><strong>5</strong>open-source projects</div>
+      <div><strong>~60k</strong>lines of code, tests included</div>
+      <div><strong>650+</strong>automated tests</div>
+      <div><strong>Web · iOS · data</strong>platforms</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="work band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="proj">
+      <figure class="pic" style="margin:0">
+        <img class="shot" src="assets/personal-os-day.jpg" width="1600" height="711" loading="lazy" alt="Personal OS dashboard in its day theme: next steps toward goals, today's rhythm, task inbox, captured notes and journal">
+        <figcaption>The real app on demo data, in its day theme (night is above).</figcaption>
+      </figure>
+      <div>
+        <h3>Personal OS</h3>
+        <p class="what">A life dashboard I use every day: school, tasks, calendar, money, goals and journal in one app, with an assistant that reads all of it and suggests what to do next.</p>
+        <ul>
+          <li>Capture from anywhere. A text box, a Telegram message or a voice note becomes up to five routed items (task, event, journal entry, plan milestone, reading-list book), with dates checked against the original words.</li>
+          <li>Privacy rules enforced by tests. Private journal entries, notes and records can't reach the home page, résumé exports or backups; a test fails if a change breaks that.</li>
+          <li>Plaid bank sync with encrypted tokens, Canvas course sync, and a scheduled morning briefing.</li>
+        </ul>
+        <ul class="stack"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>Plaid</li><li>Claude + OpenAI</li></ul>
+        <p class="meta">30k lines · 332 tests · 84 API routes</p>
+        <div class="links"><a href="https://github.com/eduvrex/personal-os">Code on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure class="pic" style="margin:0">
+        <div class="phones">
+          <img src="assets/adaptive-rir-today.jpg" width="640" height="1391" loading="lazy" alt="Today screen with the next session and lift targets">
+          <img src="assets/adaptive-rir-trends.jpg" width="640" height="1391" loading="lazy" alt="Trends screen with a training-max chart rising from 141 to 148 kg">
+          <img src="assets/adaptive-rir-plan.jpg" width="640" height="1391" loading="lazy" alt="Plan screen with week 15 of a 21-week block">
+        </div>
+        <figcaption>Simulator screenshots with the app's built-in demo data.</figcaption>
+      </figure>
+      <div>
+        <h3>Adaptive RIR</h3>
+        <p class="what">An iOS strength-training planner that adjusts itself. It runs a 21-week program where every weight comes from a training max, and each max moves based on how many reps you had left on your last set.</p>
+        <ul>
+          <li>The program engine is plain Swift with no UI dependencies. 106 unit tests cover the engine, storage, unit handling and rest alerts.</li>
+          <li>Trends built with Swift Charts: training max over time, estimated one-rep max, tonnage and weekly sets per muscle.</li>
+          <li>Works fully offline with SwiftData, JSON and CSV export, optional Supabase backup and Apple Health workouts.</li>
+        </ul>
+        <ul class="stack"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>Swift Charts</li><li>HealthKit</li><li>Supabase</li></ul>
+        <p class="meta">1.0 candidate, not yet on the App Store</p>
+        <div class="links"><a href="https://github.com/eduvrex/adaptive-rir">Code on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure class="pic" style="margin:0">
+        <img class="shot" src="assets/kalshi-strike-board.jpg" width="1600" height="840" loading="lazy" alt="Strike vs Settle dashboard: 95 fifteen-minute Bitcoin windows over 24 hours, 43 settled yes and 52 no, with the settlement path charted">
+        <figcaption>One of the research dashboards, showing real market data the collectors captured.</figcaption>
+      </figure>
+      <div>
+        <h3>Kalshi BTC research</h3>
+        <p class="what">A data pipeline and set of studies asking one question about Kalshi's 15-minute Bitcoin markets: do the quoted prices match what actually happens?</p>
+        <ul>
+          <li>Collectors for Kalshi, Coinbase, Kraken and Polymarket stream order books, trades and index prices into PostgreSQL.</li>
+          <li>Every candidate effect has to survive calibration, clustering by market, a look-ahead-free backtest with the exchange's real fees, and out-of-sample testing.</li>
+          <li>The honest result so far: at one-minute resolution the market was priced correctly, and a fair-value model lost to the market's own price.</li>
+        </ul>
+        <ul class="stack"><li>Node.js</li><li>PostgreSQL</li><li>Statistics</li><li>PM2</li></ul>
+        <p class="meta">Research and paper trading only</p>
+        <div class="links"><a href="https://github.com/eduvrex/kalshi-btc-research">Code and reports on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure class="pic" style="margin:0">
+        <img class="shot" src="assets/pokemon-pack-simulator.jpg" width="1440" height="900" loading="lazy" alt="Pack simulator showing an opened Elite Trainer Box with its top hits and rarity breakdown">
+        <figcaption>A simulated opening. Cards and pulls are random; card art belongs to its owners.</figcaption>
+      </figure>
+      <div>
+        <h3>Pokémon pack simulator</h3>
+        <p class="what">Open packs from a Pokémon TCG set without buying them: nine sealed products, a card-by-card reveal, and a pull-rate model that fills each pack slot by slot.</p>
+        <ul>
+          <li>A collection vault saved in the browser, with search, rarity filters and set-completion progress.</li>
+          <li>A Python scraper builds the card data; images load from their original source instead of being bundled.</li>
+        </ul>
+        <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Python</li></ul>
+        <div class="links"><a href="https://github.com/eduvrex/pokemon-pack-simulator">Code on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <figure class="pic" style="margin:0">
+        <img class="shot" src="assets/credit-card-ledger.jpg" width="1440" height="1123" loading="lazy" alt="Credit card ledger dashboard with utilization by card, payments over six months and a payment planner">
+        <figcaption>Built-in demo data; all names and amounts are made up.</figcaption>
+      </figure>
+      <div>
+        <h3>Credit card ledger</h3>
+        <p class="what">A local-first payoff planner. It tracks balances, payments and fees, splits a monthly budget across cards, and compares payoff strategies month by month.</p>
+        <ul>
+          <li>Simulates avalanche, utilization-first and hybrid strategies to compare time to payoff and total interest.</li>
+          <li>One Python file with no dependencies, a SQLite database and charts drawn by hand in SVG. Data never leaves the machine.</li>
+        </ul>
+        <ul class="stack"><li>Python</li><li>SQLite</li><li>JavaScript</li><li>SVG</li></ul>
+        <div class="links"><a href="https://github.com/eduvrex/credit-card-ledger">Code on GitHub</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div>
+      <p>I'm an economics student at CU Boulder, graduating in May 2027. I like problems where data meets a real decision: what to study next, how much to lift, whether a market price can be trusted.</p>
+      <p>I build with AI coding agents and spend my own time on the parts they can't do for me: deciding what's worth building, writing clear specs, and proving the result works with tests and real data.</p>
+      <div class="skills">
+        <div><b>Languages</b><span>TypeScript, Swift, Python, SQL, R</span></div>
+        <div><b>Data</b><span>PostgreSQL, SQLite, pandas, statistical testing</span></div>
+        <div><b>Platforms</b><span>Next.js, SwiftUI, Supabase, Vercel</span></div>
+        <div><b>Speaks</b><span>English and Spanish</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>The fastest way to reach me is email. I'm happy to walk through any of these projects.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:eduardovazquez.rex@gmail.com">eduardovazquez.rex@gmail.com</a>
+      <a class="btn" href="https://github.com/eduvrex">GitHub</a>
+      <a class="btn" id="linkedin" href="" hidden>LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Eduardo Vazquez</div></footer>
+</body>
+</html>
