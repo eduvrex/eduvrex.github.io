@@ -3,519 +3,368 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eduardo Vazquez</title>
-<meta name="description" content="Economics student at CU Boulder who builds software. Five open-source projects, each built to answer one question.">
-<meta property="og:title" content="Eduardo Vazquez">
-<meta property="og:description" content="Econ student who builds. Five open-source projects, each built to answer one question.">
+<title>Eduardo Vázquez Rex — Economics, Analytics &amp; Operations</title>
+<meta name="description" content="Economics at CU Boulder, class of 2027. Explore Eduardo Vázquez Rex’s work in market research, reporting automation and program leadership, plus three interactive projects.">
+<meta property="og:title" content="Eduardo Vázquez Rex — Economics, Analytics &amp; Operations">
+<meta property="og:description" content="From weekly reporting at CU Boulder to market research in Austin. Experience, interactive projects and résumé.">
 <meta property="og:image" content="https://eduvrex.github.io/assets/card.png">
+<meta property="og:image:alt" content="Eduardo Vázquez Rex, economics at CU Boulder, class of 2027. The Flatirons seen from near Chautauqua Park, drawn in blue dots.">
 <meta property="og:url" content="https://eduvrex.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f9fbff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chivo+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Libre+Baskerville&display=swap" rel="stylesheet">
-<style>
-/* One rule runs the page: every project answers one question, and color only marks the answer.
-   The shell has no color of its own. Each project brings its own ground, type and shape. */
-:root{color-scheme:light;
-  --ground:#fff;--ink:#111214;--soft:#5f6268;--line:#d9dade;--answer:#111214;
-  --shell:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--voice:var(--shell);
-  --pad:max(5vw,20px)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 var(--shell);overflow-x:clip}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
-h1,h2,h3,p,ul,figure,fieldset{margin:0;padding:0}
-fieldset{border:0}
-.wrap{max-width:1280px;margin-inline:auto}
-.band{background:var(--ground);color:var(--ink);padding:clamp(72px,10vw,144px) var(--pad)}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
-
-/* shell: black on white */
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px}
-nav a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
-nav a:hover,.ask a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
-nav .me{font-weight:700;font-size:20px}
-nav div{display:flex;gap:clamp(16px,2.5vw,32px)}
-.hero{padding-top:20px;padding-bottom:clamp(56px,7vw,96px)}
-.hero h1{font-size:clamp(46px,7.4vw,108px);line-height:.96;letter-spacing:-.035em;font-weight:700;margin-top:clamp(40px,4vw,64px)}
-.hero h1 span{display:block;color:#8b8e94;text-wrap:balance}
-.intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(32px,6vw,96px);margin-top:clamp(24px,2.6vw,40px);font-size:clamp(18px,1.5vw,21px);line-height:1.5}
-.intro p{max-width:46ch}
-.intro p+p{color:var(--soft)}
-
-/* the five shapes */
-.ask{list-style:none;display:grid;grid-template-columns:120fr 200fr 190fr 250fr 220fr;grid-template-rows:auto auto;column-gap:clamp(16px,2.6vw,40px);margin-top:clamp(44px,4.4vw,72px)}
-.ask li,.ask a{display:grid;grid-row:span 2;grid-template-rows:subgrid;text-decoration:none}
-.ask svg{width:100%;height:auto;overflow:visible}
-.ask .shape{align-self:end;padding-bottom:18px;border-bottom:2px solid var(--ink)}
-.ask .say{margin-top:14px}
-.ask b{display:block;font-weight:700}
-.ask span{display:block;color:var(--soft);line-height:1.35}
-.o{fill:#fff;stroke:#111214;stroke-width:2;stroke-linejoin:round}
-.l{fill:none;stroke:#111214;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.a{fill:var(--c)}.al{fill:none;stroke:var(--c);stroke-width:7}
-@keyframes settle{from{fill:#fff;stroke:#111214}}
-@keyframes settle-line{from{stroke:#fff}}
-.ask .a{animation:settle .5s ease-out backwards;animation-delay:calc(.5s + var(--i)*.22s)}
-.ask .al{animation:settle-line .5s ease-out backwards;animation-delay:calc(.5s + var(--i)*.22s)}
-
-/* what every project shares: name, question, answer, then the work */
-.proj h2{font-size:clamp(34px,5.2vw,76px);line-height:1;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
-.proj h2 span{display:block;color:var(--soft)}
-.answer{font-family:var(--voice);color:var(--answer)}
-.note{color:var(--soft)}
-.work p{max-width:58ch}
-.work .what{font-size:clamp(20px,1.7vw,24px);line-height:1.4}
-.work ul{list-style:none;margin-top:24px}
-.work li{padding-block:14px;border-top:1px solid var(--line);max-width:62ch}
-.work .made{color:var(--soft);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.go{display:inline-flex;align-items:center;min-height:52px;margin-top:24px;padding:0 24px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none;border-radius:4px}
-.go:hover{text-decoration:underline;text-underline-offset:.25em}
-figcaption{font-size:15px;color:var(--soft);margin-top:12px;max-width:60ch}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pick label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:48px;padding:0 14px;border:1.5px solid var(--soft);font-weight:600;cursor:pointer;border-radius:4px}
-.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.pick label:hover{border-color:var(--ink)}
-.pick label:has(:checked){background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-legend{padding:0;max-width:52ch}
-
-/* 1. Personal OS. The shape is a day. */
-.os{--ground:#f4efe4;--ink:#2b2e66;--soft:#5b5d90;--line:#d8d1c4;--answer:#ce3d86;--seg:#dcd5c8;--voice:Fraunces,Georgia,serif;transition:background-color .5s,color .5s}
-.os[data-mode=night]{--ground:#0f2a1e;--ink:#f1ecdb;--soft:#a2b8a7;--line:#2b4a3a;--answer:#e989b7;--seg:#28493a}
-.os .top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
-.os .pick{margin:0}
-.os .answer{font-style:italic;font-weight:500;font-size:clamp(52px,10vw,148px);line-height:1;letter-spacing:-.03em;margin-top:clamp(40px,6vw,88px)}
-.os .note{margin-top:clamp(16px,2.6vw,36px)}
-.day{position:relative;height:clamp(56px,7vw,96px);margin:clamp(28px,3.5vw,48px) calc(50% - 50vw) 0;overflow:hidden}
-.day i{position:absolute;inset-block:0;left:calc(var(--s)/24*100%);width:calc(var(--d)/24*100% - 3px);min-width:3px;background:var(--seg)}
-.day i.on{background:var(--answer)}
-.hours{position:relative;height:1.6em;margin:10px calc(50% - 50vw) 0;font-size:15px;color:var(--soft)}
-.hours span{position:absolute;left:calc(var(--h)/24*100%);transform:translateX(-50%)}
-.os.band{padding-bottom:0}
-.os .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,104px);align-items:start}
-.os .work ul{margin:0}
-.os .made{border:0;padding:0}
-.os figure{display:flex;flex-direction:column-reverse;gap:16px;margin:clamp(48px,6vw,88px) calc(50% - 50vw) 0}
-.os figcaption{margin:0;max-width:none;padding-inline:max(var(--pad),calc(50vw - 640px))}
-.os figure img{width:100%}
-
-/* 2. Adaptive RIR. The shape is a loaded bar. */
-.rir{--ground:#000;--ink:#fff;--soft:#a1a1a8;--line:#2c2c2e;--answer:#ff7a3d;--voice:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
-.rir .ask-lift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,6vw,96px);align-items:end;margin-top:clamp(40px,5vw,72px)}
-.rir .answer{font-weight:800;font-size:clamp(76px,14vw,208px);line-height:.86;letter-spacing:-.05em;white-space:nowrap}
-.rir .answer small{font-size:.28em;letter-spacing:-.01em;font-weight:700;margin-left:.1em}
-.rir .note{margin-top:16px}
-.bar{margin:clamp(32px,4vw,56px) calc(50% - 50vw) 0}
-.bar svg{width:100%;height:auto}
-.bar .steel{fill:#5b5b61}.bar .plate{fill:#2c2c2e;stroke:#77777e;stroke-width:1.5}.bar .new{fill:#ff7a3d;stroke:#ff7a3d}
-.rir .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,104px);align-items:center}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
-.phones img{border-radius:clamp(12px,1.8vw,26px);border:1px solid #3a3a3d}
-
-/* 3. Kalshi. The shape is the diagonal: price said, price happened. */
-.kx{--ground:#f3f4f6;--ink:#1b1e23;--soft:#5b6470;--line:#d3d7dd;--answer:#2f6496;--voice:"Chivo Mono",ui-monospace,monospace}
-.kx .split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(40px,6vw,104px);margin-top:clamp(40px,5vw,72px);align-items:start}
-.kx .answer{font-weight:500;font-size:clamp(28px,3.5vw,50px);line-height:1.12;letter-spacing:-.04em}
-.kx .plot{margin-top:24px}
-.kx .plot svg{width:100%;height:auto;overflow:visible;touch-action:pan-y}
-.kx .plot text{font:400 13px "Chivo Mono",ui-monospace,monospace;fill:var(--soft)}
-.kx .grid{stroke:#dfe2e7}.kx .axis{stroke:#aeb5be}.kx .fair{stroke:#5b6470;stroke-width:1.5;stroke-dasharray:6 4}
-.kx .dot{fill:#2f6496;stroke:#f3f4f6;stroke-width:2}.kx .dot.on{stroke:#1b1e23}
-.kx .read{min-height:3.1em;margin-top:8px}
-.kx details{margin-top:8px}
-.kx summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.25em}
-.kx table{border-collapse:collapse;width:100%;font:400 14px/1.3 "Chivo Mono",ui-monospace,monospace}
-.kx th,.kx td{text-align:right;padding:7px 0;border-top:1px solid var(--line);font-weight:400}
-.kx th:first-child,.kx td:first-child{text-align:left}
-.kx .work figure{margin-top:40px}
-.kx .work img{border:1px solid var(--line)}
-
-/* 4. Pack simulator. The shape is ten cards. */
-.pk{--ground:#ffcb05;--ink:#0f1430;--soft:#3c4160;--line:#0f143040;--answer:#c00e0e;--voice:Bungee,Impact,sans-serif}
-.pack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:clamp(40px,5vw,72px)}
-.pack div{position:relative;aspect-ratio:63/88;border:3px solid var(--ink);border-radius:8px;background:#fff9ee;display:flex;align-items:flex-end;padding:clamp(5px,.55vw,8px);font-size:clamp(12px,1vw,14px);line-height:1.15;font-weight:600;transition:background-color .25s,color .25s,transform .25s}
-.pack div::before{content:"";position:absolute;inset:9% 9% 40%;border:2px solid var(--ink);border-radius:3px}
-.pack .foil::before{background:repeating-linear-gradient(115deg,var(--ink) 0 2px,#0000 2px 9px)}
-.pack .hit{background:var(--ink);color:#fff}
-.pack .hit::before{content:"?";border-color:#fff;display:grid;place-items:center;font:400 clamp(20px,3.2vw,46px)/1 Bungee,Impact,sans-serif}
-.pack .hit.on::before{content:"!";inset:9%}
-.pack .hit.on{background:var(--answer);transform:translateY(-14px) rotate(3deg)}
-.rip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(24px,4vw,56px);align-items:center;margin-top:clamp(32px,4vw,48px);min-height:120px}
-.rip button{font:400 20px/1 Bungee,Impact,sans-serif;min-height:68px;padding:0 28px;background:#fff9ee;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink);cursor:pointer}
-.rip button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.pk .answer{font-size:clamp(28px,4.4vw,64px);line-height:1}
-.pk .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,104px);align-items:start}
-.pk figure img{border:3px solid var(--ink);border-radius:14px}
-
-/* 5. Ledger. The shape is a staircase to zero. */
-.cc{--ground:#0b1822;--ink:#dfe6ea;--soft:#9fabb3;--line:#263642;--answer:#00bdbe;--voice:"Libre Baskerville",Baskerville,Georgia,serif}
-.cc .plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,72px);align-items:end}
-.cc .answer{font-size:clamp(44px,5.6vw,80px);line-height:1.05;letter-spacing:-.03em;margin-top:32px}
-.cc .plan .note{margin-top:8px}
-.cc .stairs svg{width:100%;height:auto;overflow:visible}
-.cc .stairs text{font:400 15px var(--shell);fill:var(--soft)}
-.cc .owed{fill:none;stroke:#dfe6ea;stroke-width:2;stroke-linejoin:miter}
-.cc .tick{stroke:#263642}.cc .free{stroke:#00bdbe;stroke-width:8}
-.cc .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);margin-top:clamp(56px,7vw,104px);align-items:start}
-.cc figure img{border:1px solid var(--line)}
-
-/* about, contact */
-.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
-.about h2,.contact h2{font-size:clamp(34px,5.2vw,76px);line-height:1;letter-spacing:-.03em}
-.about p{max-width:60ch;margin-bottom:18px;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
-.know{margin:32px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr)}
-.know dt,.know dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}
-.know dt{font-weight:700;padding-right:32px}
-.contact{--ground:#111214;--ink:#fff;--soft:#a3a6ac;--line:#33353a}
-.contact h2 span{display:block;color:#7d8086}
-.contact .mail{display:inline-flex;align-items:center;min-height:52px;margin-top:clamp(32px,4vw,56px);font-size:clamp(20px,3vw,40px);font-weight:600;text-underline-offset:.18em;text-decoration-thickness:2px;overflow-wrap:anywhere}
-.contact .also{display:flex;gap:28px;margin-top:12px}
-.contact .also a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em}
-.contact footer{margin-top:clamp(56px,8vw,112px);padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-
-@media(max-width:900px){
-  .intro,.os .work,.rir .ask-lift,.rir .split,.kx .split,.pk .split,.cc .plan,.cc .split,.about .wrap{grid-template-columns:minmax(0,1fr)}
-  .rir .answer{order:-1}
-  .ask{display:block;border-top:2px solid var(--ink)}
-  .ask li{display:block}
-  .ask a{grid-template:auto/112px minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-  .ask .shape{align-self:center;border:0;padding:0}
-  .ask svg{max-height:88px}
-  .ask .say{margin:0}
-}
-@media(max-width:1000px){.pack{grid-template-columns:repeat(5,minmax(0,1fr))}.pack div{font-size:15px;padding:8px}}
-@media(max-width:640px){
-  body{font-size:17px}
-  nav{font-size:16px}nav .me{font-size:18px}nav div{gap:14px}
-  #rir-pick{display:grid;grid-template-columns:repeat(4,1fr)}
-  .kx .plot text{font-size:18px}.cc .stairs text{font-size:31px}
-  .pack div{font-size:clamp(8.5px,2.7vw,14px);padding:3px;border-width:2px}
-  .rip{grid-template-columns:minmax(0,1fr)}
-  .bar{overflow:hidden}
-  .bar svg{width:190%;max-width:none;margin-left:-90%}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-<header class="hero band">
-  <div class="wrap">
-    <nav aria-label="Main">
-      <a class="me" href="#top" id="top">Eduardo Vazquez</a>
-      <div><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    </nav>
-    <h1>Econ student who builds. <span>Every project answers one question.</span></h1>
-    <div class="intro">
-      <p>I study economics at CU Boulder. Most of this started as a question in my own week, and I kept going until something could answer it.</p>
-      <p>Each project below is drawn from its own work: a day, a loaded bar, a price, a pack, a balance. Color only marks the answer.</p>
-    </div>
-    <ul class="ask" id="work">
-      <li style="--c:#ce3d86;--i:0"><a href="#personal-os"><div class="shape"><svg viewBox="0 0 120 200" aria-hidden="true"><rect class="o" x="1" y="1" width="118" height="3"/><rect class="o" x="1" y="4" width="118" height="15"/><rect class="o" x="1" y="19" width="118" height="42"/><rect class="o" x="1" y="61" width="118" height="18"/><rect class="o" x="1" y="79" width="118" height="60"/><rect class="o a" x="1" y="139" width="118" height="30"/><rect class="o" x="1" y="169" width="118" height="18"/><rect class="o" x="1" y="187" width="118" height="12"/></svg></div><div class="say"><b>Personal OS</b><span>What should I be doing now?</span></div></a></li>
-      <li style="--c:#ff7a3d;--i:1"><a href="#adaptive-rir"><div class="shape"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="l" d="M0 100H200"/><rect class="o" x="12" y="82" width="10" height="36"/><rect class="o" x="26" y="1" width="40" height="198" rx="5"/><rect class="o" x="69" y="1" width="40" height="198" rx="5"/><rect class="o a" x="112" y="30" width="30" height="140" rx="5"/><rect class="o" x="145" y="61" width="19" height="78" rx="5"/><rect class="o" x="167" y="71" width="15" height="58" rx="5"/></svg></div><div class="say"><b>Adaptive RIR</b><span>How much do I lift next?</span></div></a></li>
-      <li style="--c:#2f6496;--i:2"><a href="#kalshi"><div class="shape"><svg viewBox="0 0 190 200" aria-hidden="true"><path class="l" d="M1 0V199H190M1 199L190 10"/><circle class="a" cx="3.9" cy="196.3" r="6"/><circle class="a" cx="15.0" cy="184.9" r="6"/><circle class="a" cx="24.7" cy="176.1" r="6"/><circle class="a" cx="38.8" cy="161.3" r="6"/><circle class="a" cx="57.8" cy="144.1" r="6"/><circle class="a" cx="76.6" cy="125.0" r="6"/><circle class="a" cx="95.4" cy="104.8" r="6"/><circle class="a" cx="114.2" cy="84.3" r="6"/><circle class="a" cx="133.0" cy="64.6" r="6"/><circle class="a" cx="152.0" cy="43.0" r="6"/><circle class="a" cx="166.4" cy="30.0" r="6"/><circle class="a" cx="176.0" cy="20.9" r="6"/><circle class="a" cx="186.7" cy="12.7" r="6"/></svg></div><div class="say"><b>Kalshi BTC research</b><span>Can the price be trusted?</span></div></a></li>
-      <li style="--c:#c00e0e;--i:3"><a href="#pokemon"><div class="shape"><svg viewBox="0 0 250 140" aria-hidden="true"><rect class="o" x="1" y="1" width="99" height="138" rx="7"/><rect class="o" x="17.5" y="1" width="99" height="138" rx="7"/><rect class="o" x="34" y="1" width="99" height="138" rx="7"/><rect class="o" x="50.5" y="1" width="99" height="138" rx="7"/><rect class="o" x="67" y="1" width="99" height="138" rx="7"/><rect class="o" x="83.5" y="1" width="99" height="138" rx="7"/><rect class="o" x="100" y="1" width="99" height="138" rx="7"/><rect class="o" x="116.5" y="1" width="99" height="138" rx="7"/><rect class="o" x="133" y="1" width="99" height="138" rx="7"/><rect class="o a" x="149.5" y="1" width="99" height="138" rx="7"/></svg></div><div class="say"><b>Pokémon pack simulator</b><span>What's in the pack?</span></div></a></li>
-      <li style="--c:#00a3a4;--i:4"><a href="#ledger"><div class="shape"><svg viewBox="0 0 220 180" aria-hidden="true"><path class="l" d="M0 6H22V30.1H44V54.7H66V79.8H88V105.3H110V131.3H132V157.8H154V176.0"/><path class="al" d="M154 176H220"/></svg></div><div class="say"><b>Credit card ledger</b><span>When does it hit zero?</span></div></a></li>
-    </ul>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M2 12H22M14 4l8 8-8 8"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
+</svg>
+<a class="skip" href="#experience">Skip to experience</a>
+<header class="mast">
+ <nav class="frame" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Eduardo Vázquez Rex, home"><svg width="33" height="36" viewBox="0 0 33 36" fill="currentColor" aria-hidden="true"><path d="M0 17l6-1.6v17L0 34zm9-9 6-1.6v24L9 32zm9-6 6-1.6v28L18 30zm9 6 6-1.6v20L27 28z"/></svg>EVR</a>
+  <button type="button" aria-controls="links" aria-expanded="false" aria-label="Menu" class="menu" hidden><span></span><span></span></button>
+  <div class="links" id="links">
+   <a href="#experience">Experience</a>
+   <a href="#projects">Projects</a>
+   <a href="#about">About</a>
   </div>
+  <a class="resume" href="Eduardo-Vazquez-Rex-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
+ </nav>
 </header>
-
 <main>
+<section class="hero" aria-labelledby="name">
+ <div class="frame">
+  <div class="kicker"><b>’27</b> Boulder, CO <span>/</span> Economics</div>
+  <h1 id="name">Eduardo<br>Vázquez Rex</h1>
+  <p>I study economics at CU Boulder. I automate reports and research housing and carbon markets.</p>
+  <div class="actions">
+   <a href="mailto:eduardovazquez.rex@gmail.com">Email me <svg aria-hidden="true"><use href="#ne"/></svg></a>
+   <a href="https://www.linkedin.com/in/eduvrex/">LinkedIn <svg aria-hidden="true"><use href="#ne"/></svg></a>
+   <a href="https://github.com/eduvrex">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  </div>
+ </div>
+ <div class="landscape">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <button class="motion" type="button" hidden aria-label="Pause landscape animation" title="Pause landscape animation">
+   <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+    <path d="M4 2h2.6v12H4zm5.4 0H12v12H9.4z"/>
+    <path d="M4 1.5 14 8 4 14.5z"/>
+   </svg>
+  </button>
+ </div>
+</section>
 
-<section class="proj os band" id="personal-os" data-mode="day">
+<section class="frame chapter" id="experience" aria-labelledby="experience-title">
+ <div class="heading">
+  <h2 id="experience-title">Selected experience</h2>
+  <a class="external" id="see-roles" href="#roles">All 7 roles <svg aria-hidden="true"><use href="#right"/></svg></a>
+ </div>
+ <div class="highlights">
+  <a href="#stratcom">
+   <span class="label">01 &nbsp; CU Boulder StratCom<svg aria-hidden="true"><use href="#ne"/></svg></span>
+   <strong>2 hrs → 10 min</strong>
+   <span>I used Python to automate newsletter reporting for campus marketing teams.</span>
+   <small>Student Assistant, eCommunications</small>
+  </a>
+  <a href="#casa-loggia">
+   <span class="label">02 &nbsp; Casa Loggia<svg aria-hidden="true"><use href="#ne"/></svg></span>
+   <strong>~500 sales</strong>
+   <span>My research helped an Austin developer decide what to build and how to price it.</span>
+   <small>Market Data Analyst</small>
+  </a>
+  <a href="#career-services">
+   <span class="label">03 &nbsp; Career Services<svg aria-hidden="true"><use href="#ne"/></svg></span>
+   <strong>3 years of data</strong>
+   <span>I analyzed campus job postings. The data was used in a national NACE conference presentation.</span>
+   <small>Skills &amp; Experiences Intern</small>
+  </a>
+ </div>
+ <div id="roles" tabindex="-1">
+  <div class="role-head">
+   <h3>All experience</h3>
+  <div class="filters" role="group" aria-label="Filter experience" hidden>
+   <button data-filter="all" aria-pressed="true">All</button>
+   <button data-filter="analytics" aria-pressed="false">Analytics</button>
+   <button data-filter="leadership" aria-pressed="false">Leadership</button>
+   <button data-filter="research" aria-pressed="false">Research</button>
+  </div>
+ </div>
+ <div class="roles">
+  <details id="stratcom" data-areas="analytics">
+   <summary>
+    <span class="dates">Sep 2026 – Present</span>
+    <span class="org">CU Boulder StratCom <span>Student Assistant, eCommunications</span></span>
+    <span class="result">Cut weekly newsletter reporting from about <b>2 hours to 10 minutes</b> with Python.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>At Strategic Relations &amp; Communications, I maintain the spreadsheet that campus marketing teams use to track the staff and student editions of <i>CU Boulder Today</i>. My Python script calculates the metrics from raw Salesforce Marketing Cloud data and fills in the sheet.</p>
+    <p>I also review email lists and event registrations in Marketing Cloud and Cvent, and I’m researching how other Big Ten universities engage their audiences.</p>
+   </div>
+  </details>
+  <details id="casa-loggia" data-areas="analytics research">
+   <summary>
+    <span class="dates">May – Jul 2026</span>
+    <span class="org">Casa Loggia <span>Market Data Analyst</span></span>
+    <span class="result">Analyzed <b>about 500 home sales</b> to help an Austin developer decide what to build and how to price it.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>Who buys a $1.5–3 million home in Austin? I pulled recent sales from PropStream and used an AI-assisted script to match transactions to buyer profiles. Roughly one in ten profiles belonged to the wrong person. I corrected those matches by hand before drawing conclusions about buyers.</p>
+    <p>I compared developers by neighborhood, price and materials, then delivered the Excel dataset and a report on what newly affluent buyers were looking for. Casa Loggia used both in product and pricing decisions.</p>
+   </div>
+  </details>
+  <details id="akrov" data-areas="leadership research analytics">
+   <summary>
+    <span class="dates">Jan 2026 – Present</span>
+    <span class="org">Akrov Carbon Ventures <span>Co-Founder &amp; Operations Director</span></span>
+    <span class="result">I use <b>satellite data</b> to test carbon storage claims and lead operations for our forest carbon startup.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>How much evidence backs a forest carbon credit? I build probability models with gradient boosting and other decision trees in Google Earth Engine and Google Cloud. I also research how registries evaluate projects and how verification providers price their work.</p>
+    <p>I lead operations and go-to-market planning. That includes writing about carbon markets and regulation, managing our website and tracking which articles attract readers.</p>
+   </div>
+  </details>
+  <details id="career-services" data-areas="leadership analytics research">
+   <summary>
+    <span class="dates">Sep 2025 – Present</span>
+    <span class="org">CU Boulder Career Services <span>Skills &amp; Experiences Intern</span></span>
+    <span class="result">I run two campus awards programs. The supervisor award I helped launch drew <b>24 nominations</b> in its first year.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>I wrote the supervisor award rubric, built the nomination form in Qualtrics and guided the judging process. For both awards I manage budgets, work with donors and coordinate a luncheon for 100–150 guests with the Chancellor’s Office.</p>
+    <p>I led an analysis of campus internship postings from fall 2023 through spring 2026. The data informed a presentation at the national NACE conference. I shared findings with our executive director and am now building a tool in R and Qualtrics to help students choose among nine ways to gain experience.</p>
+   </div>
+  </details>
+  <details id="advisory-board" data-areas="leadership">
+   <summary>
+    <span class="dates">Oct 2025 – Present</span>
+    <span class="org">Student Employment Advisory Board <span>Co-Facilitator &amp; Executive Meeting Lead</span></span>
+    <span class="result">I lead executive meetings and co-facilitate a CU Boulder board of <b>16 students across 13 departments.</b></span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>I onboarded members and organized a ranked-choice election for chair and vice chair. I also bring questions from campus partners to the board, including a request from Arts and Sciences for student feedback on an internship program.</p>
+   </div>
+  </details>
+  <details id="capri" data-areas="leadership">
+   <summary>
+    <span class="dates">Mar 2023 – Jan 2025</span>
+    <span class="org">Capri Supplements <span>Founder</span></span>
+    <span class="result">Grew a direct-to-consumer brand to <b>10,000+ TikTok followers</b> and closed it when the margins fell short.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>I set prices, sourced products and tracked profit on each order. I tested search optimization and paid ads on Meta. Even as the audience grew, the margin on each order gave me little reason to invest more, so I wound the business down.</p>
+   </div>
+  </details>
+  <details id="brozek" data-areas="research">
+   <summary>
+    <span class="dates">Mar – Aug 2023</span>
+    <span class="org">University of Oregon <span>Electrochemistry Research Assistant</span></span>
+    <span class="result">Studied iron triazolate for <b>energy and sensing</b> applications in the Brozek Research Group.</span>
+    <span class="toggle" aria-hidden="true"></span>
+   </summary>
+   <div class="story">
+    <p>I used cyclic voltammetry and electrochemical impedance spectroscopy to study how a metal-organic framework responds to changes in voltage. I read the primary literature and presented my findings to the group’s PhD students.</p>
+   </div>
+  </details>
+ </div>
+ <p class="sr" aria-live="polite" id="count"></p>
+  <a class="external close-roles" href="#experience" hidden>Back to highlights <svg aria-hidden="true"><use href="#up"/></svg></a>
+ </div>
+</section>
+
+<section id="projects" class="chapter frame" aria-labelledby="project-title">
+ <div class="heading" id="work">
+  <h2 id="project-title">Projects</h2>
+  <a href="https://github.com/eduvrex" class="external">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a>
+ </div>
+<ul class="ask">
+  <li><a href="#kalshi"><div class="shape"><svg viewBox="0 0 190 200" aria-hidden="true"><path class="l" d="M1 0V199H190M1 199L190 10"/><circle class="a" cx="3.9" cy="196.3" r="6"/><circle class="a" cx="15.0" cy="184.9" r="6"/><circle class="a" cx="24.7" cy="176.1" r="6"/><circle class="a" cx="38.8" cy="161.3" r="6"/><circle class="a" cx="57.8" cy="144.1" r="6"/><circle class="a" cx="76.6" cy="125.0" r="6"/><circle class="a" cx="95.4" cy="104.8" r="6"/><circle class="a" cx="114.2" cy="84.3" r="6"/><circle class="a" cx="133.0" cy="64.6" r="6"/><circle class="a" cx="152.0" cy="43.0" r="6"/><circle class="a" cx="166.4" cy="30.0" r="6"/><circle class="a" cx="176.0" cy="20.9" r="6"/><circle class="a" cx="186.7" cy="12.7" r="6"/></svg></div><div class="say"><b>Kalshi BTC research <svg aria-hidden="true" class="arrow"><use href="#ne"/></svg></b><span>Did the odds match the outcomes?</span></div></a></li>
+  <li><a href="#personal-os"><div class="shape"><svg viewBox="0 0 200 190" aria-hidden="true"><rect class="o" x="1" y="4" width="152" height="18"/><rect class="o" x="1" y="36" width="142" height="18"/><rect class="o a" x="1" y="68" width="190" height="18"/><rect class="o" x="1" y="100" width="137" height="18"/><rect class="o" x="1" y="132" width="109" height="18"/><rect class="o" x="1" y="164" width="132" height="18"/><path class="l" d="M150 0V190"/></svg></div><div class="say"><b>Personal OS <svg aria-hidden="true" class="arrow"><use href="#ne"/></svg></b><span>Am I on budget?</span></div></a></li>
+  <li><a href="#ledger"><div class="shape"><svg viewBox="0 0 220 180" aria-hidden="true"><path class="l" d="M0 6H22V30.1H44V54.7H66V79.8H88V105.3H110V131.3H132V157.8H154V176.0"/><path class="al" d="M154 176H220"/></svg></div><div class="say"><b>Credit card ledger <svg aria-hidden="true" class="arrow"><use href="#ne"/></svg></b><span>When does it hit zero?</span></div></a></li>
+ </ul>
+</section>
+<section tabindex="-1" class="proj os band" id="personal-os">
   <div class="wrap">
-    <div class="top">
-      <h2>Personal OS. <span>What should I be doing now?</span></h2>
-      <fieldset class="pick" aria-label="App theme"><label><input type="radio" name="mode" value="day" checked>Day</label><label><input type="radio" name="mode" value="night">Night</label></fieldset>
+    <a class="return external" href="#projects"><svg aria-hidden="true"><use href="#up"/></svg> All projects</a>
+    <h2>Personal OS. <span>Am I on budget?</span></h2>
+    <div class="month">
+      <div>
+        <fieldset>
+          <legend>An invented student has six monthly budgets that add up to $1,370. Pick a month.</legend>
+          <div class="pick" id="os-pick"><label><input type="radio" name="month" value="oct" checked>October</label><label><input type="radio" name="month" value="nov">November</label><label><input type="radio" name="month" value="dec">December so far</label></div>
+        </fieldset>
+        <div aria-live="polite">
+          <p class="answer" id="os-answer">Not quite.</p>
+          <p class="note" id="os-note">$1,360 spent, inside the total, but $37 over on food and drink.</p>
+        </div>
+      </div>
+      <dl class="budgets" id="budgets">
+          <div class="b"><dt>Rent and utilities</dt><dd><i style="--used:98.4%"></i><b>$846 of $860</b></dd></div>
+          <div class="b"><dt>General merchandise</dt><dd><i style="--used:95.5%"></i><b>$210 of $220</b></dd></div>
+          <div class="b over"><dt>Food and drink</dt><dd><i style="--used:126.4%"></i><b>$177 of $140</b></dd></div>
+          <div class="b"><dt>Transportation</dt><dd><i style="--used:91.7%"></i><b>$55 of $60</b></dd></div>
+          <div class="b"><dt>Entertainment</dt><dd><i style="--used:72.0%"></i><b>$36 of $50</b></dd></div>
+          <div class="b"><dt>Personal care</dt><dd><i style="--used:87.5%"></i><b>$35 of $40</b></dd></div>
+      </dl>
     </div>
-    <p class="answer" id="os-answer">Dinner.</p>
-    <p class="note" id="os-note">What the app's demo schedule says for 19:00.</p>
-    <div class="day" id="day" aria-hidden="true"><i style="--s:0;--d:7.5"></i><i style="--s:7.5;--d:0.25"></i><i style="--s:7.75;--d:1.25"></i><i style="--s:9;--d:3.5"></i><i style="--s:12.5;--d:1.5"></i><i style="--s:14;--d:5"></i><i style="--s:19;--d:2.5" class=on></i><i style="--s:21.5;--d:1.5"></i><i style="--s:23;--d:1"></i></div>
-    <div class="hours" aria-hidden="true"><span style="--h:6">06:00</span><span style="--h:12">12:00</span><span style="--h:18">18:00</span></div>
     <div class="work">
       <div>
-        <p class="what">A life dashboard I use every day: school, tasks, calendar, money, goals and journal in one app, with an assistant that reads all of it and suggests what to do next.</p>
-        <p class="made">30k lines, 332 tests and 84 API routes. Next.js 15, React 19, TypeScript, Supabase, Plaid, Claude and OpenAI.</p>
+        <p class="what">A finance app I built and use every day. It pulls in my bank transactions, sorts them into categories and checks each one against a monthly budget.</p>
+        <ul>
+          <li>Tracks net worth across accounts and points out recurring charges and unusually large ones.</li>
+          <li>Connects to the bank through Plaid with encrypted tokens. Automated tests fail if private details could reach the home page or an export.</li>
+          <li>Keeps my coursework, calendar and tasks in the same place.</li>
+        </ul>
+        <p class="made">Next.js, TypeScript, PostgreSQL and Plaid, built with AI coding tools.</p>
         <a class="go" href="https://github.com/eduvrex/personal-os">Personal OS on GitHub</a>
       </div>
-      <ul>
-        <li>Capture from anywhere. A text box, a Telegram message or a voice note becomes up to five routed items (task, event, journal entry, plan milestone, reading-list book), with dates checked against the original words.</li>
-        <li>Privacy rules enforced by tests. Private journal entries, notes and records can't reach the home page, résumé exports or backups; a test fails if a change breaks that.</li>
-        <li>Plaid bank sync with encrypted tokens, Canvas course sync, and a scheduled morning briefing.</li>
-      </ul>
-    </div>
-    <figure>
-        <img id="os-shot" src="assets/personal-os-day.jpg" width="1600" height="711" loading="lazy" alt="Personal OS home dashboard: next steps toward goals, today's rhythm, task inbox, captured notes and journal">
-        <figcaption>The real app on demo data. It has a day theme and a night theme, and so does this section.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="proj rir band" id="adaptive-rir">
-  <div class="wrap">
-    <h2>Adaptive RIR. <span>How much do I lift next?</span></h2>
-    <div class="ask-lift">
-      <fieldset>
-        <legend>Back squat, week 15 of 21: five sets of 3 at 117.5 kg, stopping 2 reps short of failure. How many reps did you have left on the last set?</legend>
-        <div class="pick" id="rir-pick">
-          <label><input type="radio" name="rir" value="0">0</label><label><input type="radio" name="rir" value="1">1</label><label><input type="radio" name="rir" value="2">2</label><label><input type="radio" name="rir" value="3">3</label><label><input type="radio" name="rir" value="4" checked>4</label><label><input type="radio" name="rir" value="5">5</label><label><input type="radio" name="rir" value="6">6</label><label><input type="radio" name="rir" value="7">7+</label>
-        </div>
-      </fieldset>
-      <p class="answer" id="rir-answer">127.5<small>kg</small></p>
-    </div>
-    <p class="note" id="rir-note" aria-live="polite">Next week is five sets of 2 at 127.5 kg. Training max goes from 147.8 to 149.3 kg.</p>
-    <div class="bar"><svg viewBox="0 0 1440 230" id="bar" role="img" aria-label="Barbell loaded for next week"><rect class="steel" x="0" y="108" width="1440" height="14"></rect><rect class="steel" x="390" y="92" width="16" height="46" rx="3"></rect><rect class="plate" x="342" y="15" width="44" height="200" rx="6"></rect><rect class="plate" x="294" y="15" width="44" height="200" rx="6"></rect><rect class="plate new" x="258" y="45" width="32" height="140" rx="6"></rect><rect class="plate" x="234" y="76" width="20" height="78" rx="6"></rect><rect class="plate" x="214" y="86" width="16" height="58" rx="6"></rect><rect class="steel" x="1034" y="92" width="16" height="46" rx="3"></rect><rect class="plate" x="1054" y="15" width="44" height="200" rx="6"></rect><rect class="plate" x="1102" y="15" width="44" height="200" rx="6"></rect><rect class="plate new" x="1150" y="45" width="32" height="140" rx="6"></rect><rect class="plate" x="1186" y="76" width="20" height="78" rx="6"></rect><rect class="plate" x="1210" y="86" width="16" height="58" rx="6"></rect></svg></div>
-    <div class="split">
       <figure>
-        <div class="phones">
-          <img src="assets/adaptive-rir-today.jpg" width="640" height="1391" loading="lazy" alt="Today screen with the next session and lift targets">
-          <img src="assets/adaptive-rir-trends.jpg" width="640" height="1391" loading="lazy" alt="Trends screen with a training-max chart rising from 141 to 148 kg">
-          <img src="assets/adaptive-rir-plan.jpg" width="640" height="1391" loading="lazy" alt="Plan screen with week 15 of a 21-week block">
-        </div>
-        <figcaption>Simulator screenshots with the app's built-in demo data. The calculator above follows the app's own rules.</figcaption>
+        <picture>
+          <source media="(max-width: 640px)" srcset="assets/personal-os-spending-phone.jpg" width="716" height="1098">
+          <img src="assets/personal-os-spending.jpg" width="1296" height="1788" loading="lazy" alt="The app's spending screen: where the money went, recurring charges it noticed, and six categories with spending against budget">
+        </picture>
+        <figcaption>The app’s spending screen with the same invented data.</figcaption>
       </figure>
-      <div class="work">
-        <p class="what">An iOS strength-training planner that adjusts itself. It runs a 21-week program where every weight comes from a training max, and each max moves based on how many reps you had left on your last set.</p>
-        <ul>
-          <li>The program engine is plain Swift with no UI dependencies. 106 unit tests cover the engine, storage, unit handling and rest alerts.</li>
-          <li>Trends built with Swift Charts: training max over time, estimated one-rep max, tonnage and weekly sets per muscle.</li>
-          <li>Works fully offline with SwiftData, JSON and CSV export, optional Supabase backup and Apple Health workouts.</li>
-        </ul>
-        <p class="made">A 1.0 candidate, not yet on the App Store. Swift, SwiftUI, SwiftData, Swift Charts, HealthKit and Supabase.</p>
-        <a class="go" href="https://github.com/eduvrex/adaptive-rir">Adaptive RIR on GitHub</a>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="proj kx band" id="kalshi">
+<section tabindex="-1" class="proj kx band" id="kalshi">
   <div class="wrap">
-    <h2>Kalshi BTC research. <span>Can the price be trusted?</span></h2>
+    <a class="return external" href="#projects"><svg aria-hidden="true"><use href="#up"/></svg> All projects</a>
+    <h2>Kalshi BTC research. <span>Did the odds match the outcomes?</span></h2>
     <div class="split">
       <div>
-        <p class="answer">Yes, within 3 points.</p>
-        <div class="plot"><svg viewBox="0 0 560 512" role="img" aria-label="Quoted price against how often it came true, for 13 price ranges. Every dot sits within 3 points of the line where the two are equal."><path class="grid" d="M44 480H516"/><text x="36" y="484" text-anchor="end">0%</text><text x="44" y="502" text-anchor="start">0%</text><path class="grid" d="M44 362H516"/><text x="36" y="366" text-anchor="end">25%</text><text x="162" y="502" text-anchor="middle">25%</text><path class="grid" d="M44 244H516"/><text x="36" y="248" text-anchor="end">50%</text><text x="280" y="502" text-anchor="middle">50%</text><path class="grid" d="M44 126H516"/><text x="36" y="130" text-anchor="end">75%</text><text x="398" y="502" text-anchor="middle">75%</text><path class="grid" d="M44 8H516"/><text x="36" y="12" text-anchor="end">100%</text><text x="516" y="502" text-anchor="end">100%</text><path class="axis" d="M44 480H516"/><path class="fair" d="M44 480L516 8"/><text x="56" y="24">How often it came true</text><text x="516" y="468" text-anchor="end">What the price said</text><circle class="dot" cx="51.3" cy="473.2" r="7" data-t="Priced at 1.5%, came true 1.4% of the time. 9,778 quotes."/><circle class="dot" cx="79.0" cy="444.7" r="7" data-t="Priced at 7%, came true 7% of the time. 3,934 quotes."/><circle class="dot" cx="103.1" cy="422.9" r="7" data-t="Priced at 13%, came true 12% of the time. 3,097 quotes."/><circle class="dot" cx="138.4" cy="385.7" r="7" data-t="Priced at 20%, came true 20% of the time. 6,637 quotes."/><circle class="dot" cx="185.9" cy="342.8" r="7" data-t="Priced at 30%, came true 29% of the time. 7,486 quotes."/><circle class="dot" cx="232.7" cy="295.1" r="7" data-t="Priced at 40%, came true 39% of the time. 8,894 quotes."/><circle class="dot" cx="279.7" cy="244.8" r="7" data-t="Priced at 50%, came true 50% of the time. 9,607 quotes."/><circle class="dot" cx="326.6" cy="193.6" r="7" data-t="Priced at 60%, came true 61% of the time. 8,720 quotes."/><circle class="dot" cx="373.7" cy="144.3" r="7" data-t="Priced at 70%, came true 71% of the time. 7,086 quotes."/><circle class="dot" cx="421.1" cy="90.4" r="7" data-t="Priced at 80%, came true 83% of the time. 6,282 quotes."/><circle class="dot" cx="457.0" cy="57.9" r="7" data-t="Priced at 88%, came true 89% of the time. 2,936 quotes."/><circle class="dot" cx="481.0" cy="35.1" r="7" data-t="Priced at 93%, came true 94% of the time. 3,883 quotes."/><circle class="dot" cx="507.8" cy="14.8" r="7" data-t="Priced at 98.3%, came true 98.5% of the time. 8,171 quotes."/></svg></div>
+        <p class="answer">Within 3 percentage points.</p>
+        <div class="plot"><svg viewBox="-12 0 572 512" role="img" aria-label="Quoted price against how often it came true, for 13 price ranges. Every dot sits within 3 points of the line where the two are equal."><path class="grid" d="M44 480H516"/><text x="36" y="484" text-anchor="end">0%</text><text x="44" y="502" text-anchor="start">0%</text><path class="grid" d="M44 362H516"/><text x="36" y="366" text-anchor="end">25%</text><text x="162" y="502" text-anchor="middle">25%</text><path class="grid" d="M44 244H516"/><text x="36" y="248" text-anchor="end">50%</text><text x="280" y="502" text-anchor="middle">50%</text><path class="grid" d="M44 126H516"/><text x="36" y="130" text-anchor="end">75%</text><text x="398" y="502" text-anchor="middle">75%</text><path class="grid" d="M44 8H516"/><text x="36" y="12" text-anchor="end">100%</text><text x="516" y="502" text-anchor="end">100%</text><path class="axis" d="M44 480H516"/><path class="fair" d="M44 480L516 8"/><text x="56" y="24">How often it came true</text><text x="516" y="468" text-anchor="end">What the price said</text><circle class="dot" cx="51.3" cy="473.2" r="7" data-t="Priced at 1.5%, came true 1.4% of the time. 9,778 quotes."/><circle class="dot" cx="79.0" cy="444.7" r="7" data-t="Priced at 7%, came true 7% of the time. 3,934 quotes."/><circle class="dot" cx="103.1" cy="422.9" r="7" data-t="Priced at 13%, came true 12% of the time. 3,097 quotes."/><circle class="dot" cx="138.4" cy="385.7" r="7" data-t="Priced at 20%, came true 20% of the time. 6,637 quotes."/><circle class="dot" cx="185.9" cy="342.8" r="7" data-t="Priced at 30%, came true 29% of the time. 7,486 quotes."/><circle class="dot" cx="232.7" cy="295.1" r="7" data-t="Priced at 40%, came true 39% of the time. 8,894 quotes."/><circle class="dot" cx="279.7" cy="244.8" r="7" data-t="Priced at 50%, came true 50% of the time. 9,607 quotes."/><circle class="dot" cx="326.6" cy="193.6" r="7" data-t="Priced at 60%, came true 61% of the time. 8,720 quotes."/><circle class="dot" cx="373.7" cy="144.3" r="7" data-t="Priced at 70%, came true 71% of the time. 7,086 quotes."/><circle class="dot" cx="421.1" cy="90.4" r="7" data-t="Priced at 80%, came true 83% of the time. 6,282 quotes."/><circle class="dot" cx="457.0" cy="57.9" r="7" data-t="Priced at 88%, came true 89% of the time. 2,936 quotes."/><circle class="dot" cx="481.0" cy="35.1" r="7" data-t="Priced at 93%, came true 94% of the time. 3,883 quotes."/><circle class="dot" cx="507.8" cy="14.8" r="7" data-t="Priced at 98.3%, came true 98.5% of the time. 8,171 quotes."/></svg></div>
         <p class="read" id="kx-read" aria-live="polite">Biggest miss: contracts priced at 80% came true 83% of the time.</p>
         <p class="note">Each dot averages every one-minute quote in one price range, 86,511 in all. On the dashed line, the price was exactly right.</p>
         <details><summary>See the numbers</summary><table><thead><tr><th scope="col">Price range</th><th scope="col">Quotes</th><th scope="col">Price said</th><th scope="col">Came true</th></tr></thead><tbody><tr><td>0 to 5¢</td><td>9,778</td><td>1.5%</td><td>1.4%</td></tr><tr><td>5 to 10¢</td><td>3,934</td><td>7.4%</td><td>7.5%</td></tr><tr><td>10 to 15¢</td><td>3,097</td><td>12.5%</td><td>12.1%</td></tr><tr><td>15 to 25¢</td><td>6,637</td><td>20.0%</td><td>20.0%</td></tr><tr><td>25 to 35¢</td><td>7,486</td><td>30.1%</td><td>29.1%</td></tr><tr><td>35 to 45¢</td><td>8,894</td><td>40.0%</td><td>39.2%</td></tr><tr><td>45 to 55¢</td><td>9,607</td><td>49.9%</td><td>49.8%</td></tr><tr><td>55 to 65¢</td><td>8,720</td><td>59.9%</td><td>60.7%</td></tr><tr><td>65 to 75¢</td><td>7,086</td><td>69.9%</td><td>71.1%</td></tr><tr><td>75 to 85¢</td><td>6,282</td><td>79.9%</td><td>82.5%</td></tr><tr><td>85 to 90¢</td><td>2,936</td><td>87.5%</td><td>89.4%</td></tr><tr><td>90 to 95¢</td><td>3,883</td><td>92.6%</td><td>94.3%</td></tr><tr><td>95 to 100¢</td><td>8,171</td><td>98.3%</td><td>98.5%</td></tr></tbody></table></details>
       </div>
       <div class="work">
-        <p class="what">A data pipeline and set of studies asking one question about Kalshi's 15-minute Bitcoin markets: do the quoted prices match what actually happens?</p>
+        <p class="what">A contract priced at 30¢ says there’s a 30% chance. I collected the prices and results of Kalshi’s 15-minute Bitcoin markets and checked whether that was true.</p>
         <ul>
-          <li>Collectors for Kalshi, Coinbase, Kraken and Polymarket stream order books, trades and index prices into PostgreSQL.</li>
-          <li>Every candidate effect has to survive calibration, clustering by market, a look-ahead-free backtest with the exchange's real fees, and out-of-sample testing.</li>
-          <li>The honest result so far: at one-minute resolution the market was priced correctly, and a fair-value model lost to the market's own price.</li>
+          <li>Collectors for Kalshi, Coinbase, Kraken and Polymarket record order books, trades and Bitcoin prices into PostgreSQL.</li>
+          <li>A pattern only counts if it holds with each market counted once, at a price I could really have paid, with the exchange’s real fees.</li>
+          <li>My own fair-value model lost to the market’s price on dates it hadn’t seen.</li>
         </ul>
-        <p class="made">Research and paper trading only. Node.js, PostgreSQL, statistics and PM2.</p>
-        <a class="go" href="https://github.com/eduvrex/kalshi-btc-research">Code and reports on GitHub</a>
-        <figure>
-          <img src="assets/kalshi-strike-board.jpg" width="1600" height="840" loading="lazy" alt="Strike vs Settle dashboard: 95 fifteen-minute Bitcoin windows over 24 hours, 43 settled yes and 52 no, with the settlement path charted">
-          <figcaption>One of the research dashboards, showing real market data the collectors captured.</figcaption>
-        </figure>
+        <p class="made">Research and simulated trading only. Node.js, PostgreSQL and statistics.</p>
+        <div class="gos"><a class="go" href="Kalshi-Research-Memo.pdf">Read the one-page memo</a><a class="external" href="https://github.com/eduvrex/kalshi-btc-research">Code and reports <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
+      </div>
+    </div>
+    <div class="gap">
+      <h3>One gap looked like free money. <span>It came from how I measured it.</span></h3>
+      <div class="split">
+        <div>
+          <fieldset>
+            <legend>In 2,830 markets, a contract dipped to 15¢ or less near the end. Those contracts won 6.7% of the time, so they were worth 6.7¢. What did they cost?</legend>
+            <div class="pick" id="kx-price"><label><input type="radio" name="price" value="average" checked>Average price</label><label><input type="radio" name="price" value="first">First price</label><label><input type="radio" name="price" value="costs">With costs</label></div>
+          </fieldset>
+          <div class="plot"><svg viewBox="0 0 560 132" id="kx-ruler" role="img" aria-label="They cost 4.8 cents and were worth 6.7 cents."><path class="axis" d="M0 74H560"/><path class="worth" d="M357 34V96"/><text class="is-answer" x="357" y="22" text-anchor="middle">Worth 6.7¢</text><path class="miss" d="M91 74H357"/><g class="cost" style="transform:translateX(91px)"><circle cx="0" cy="74" r="8"/><text x="0" y="108" text-anchor="middle">Cost 4.8¢</text></g></svg></div>
+          <div aria-live="polite">
+            <p class="verdict" id="kx-verdict">Looks 1.9 points too cheap.</p>
+            <p class="note" id="kx-why">This averages every price while the contract was cheap. The gap is 4.7 standard errors wide, which is hard to call luck.</p>
+          </div>
+        </div>
+        <div class="proof">
+          <p class="what">So I built markets where every price is exactly right, and ran the same tests.</p>
+          <p>No edge can exist there. The average-price test claimed one anyway in 96% of 500 runs. A contract that recovers leaves the cheap group and one that keeps falling stays in, which drags the average down.</p>
+          <div id="kx-fair" hidden>
+            <dl class="runs">
+              <dt>Average price</dt><dd><span class="marks" id="kx-average"></span><b id="kx-average-n">Not run yet</b></dd>
+              <dt>First price</dt><dd><span class="marks" id="kx-first"></span><b id="kx-first-n">Not run yet</b></dd>
+            </dl>
+            <button class="go" type="button" id="kx-run">Simulate 10 runs</button>
+            <p class="sr" id="kx-said" aria-live="polite"></p>
+            <p class="note">Each run is 2,830 fair contracts that dipped, simulated in your browser. A filled square means the test claimed an edge.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="proj pk band" id="pokemon">
+<section tabindex="-1" class="proj cc band" id="ledger">
   <div class="wrap">
-    <h2>Pokémon pack simulator. <span>What's in the pack?</span></h2>
-    <div class="pack" id="pack" aria-hidden="true"><div>Common</div><div>Common</div><div>Common</div><div>Common</div><div>Uncommon</div><div>Uncommon</div><div>Uncommon</div><div class="foil">Foil</div><div class="foil">Foil</div><div class="hit" id="hit">Rare or better</div></div>
-    <div class="rip">
-      <button type="button" id="rip">Open a pack</button>
-      <div aria-live="polite"><p class="answer" id="pk-answer"></p><p class="note" id="pk-note">Nine cards are set by slot. The tenth is drawn from the simulator's own pull rates.</p></div>
-    </div>
-    <div class="split">
-      <div class="work">
-        <p class="what">Open packs from a Pokémon TCG set without buying them: nine sealed products, a card-by-card reveal, and a pull-rate model that fills each pack slot by slot.</p>
-        <ul>
-          <li>A collection vault saved in the browser, with search, rarity filters and set-completion progress.</li>
-          <li>A Python scraper builds the card data; images load from their original source instead of being bundled.</li>
-        </ul>
-        <p class="made">React, TypeScript, Vite and Python.</p>
-        <a class="go" href="https://github.com/eduvrex/pokemon-pack-simulator">Pack simulator on GitHub</a>
-      </div>
-      <figure>
-        <img src="assets/pokemon-pack-simulator.jpg" width="1440" height="900" loading="lazy" alt="Pack simulator showing an opened Elite Trainer Box with its top hits and rarity breakdown">
-        <figcaption>A simulated opening. Cards and pulls are random; card art belongs to its owners.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="proj cc band" id="ledger">
-  <div class="wrap">
+    <a class="return external" href="#projects"><svg aria-hidden="true"><use href="#up"/></svg> All projects</a>
     <h2>Credit card ledger. <span>When does it hit zero?</span></h2>
     <div class="plan">
       <div>
-        <fieldset>
-          <legend>Three demo cards owe $3,750. How much can you pay each month?</legend>
-          <div class="pick" id="cc-pick"><label><input type="radio" name="pay" value="300">$300</label><label><input type="radio" name="pay" value="400">$400</label><label><input type="radio" name="pay" value="600" checked>$600</label><label><input type="radio" name="pay" value="1000">$1,000</label></div>
-        </fieldset>
-        <p class="answer" id="cc-answer">7 months.</p>
-        <p class="note" id="cc-note" aria-live="polite">$258.29 in interest, paying the highest rate first.</p>
+        <label class="ask-pay" for="cc-pay">Three demo cards owe $3,750. How much can you pay each month?</label>
+        <output class="pay" id="cc-amount" for="cc-pay">$600</output>
+        <input type="range" id="cc-pay" min="140" max="1000" step="10" value="600" aria-valuetext="$600 a month">
+        <div class="ends" aria-hidden="true"><span>$140, the minimum</span><span>$1,000</span></div>
+        <div aria-live="polite">
+          <p class="answer" id="cc-answer">7 months.</p>
+          <p class="note" id="cc-note">$258.29 in interest. Paying only the minimum would take 3 years 2 months and cost $1,180.89 more.</p>
+        </div>
       </div>
-      <div class="stairs"><svg viewBox="0 0 800 360" id="stairs" role="img" aria-label="Balance falling month by month to zero"><path class="tick" d="M0 316H800"></path><path class="owed" d="M0 30H50V70.5H100V111.9H150V154.1H200V197.1H250V240.8H300V285.3H350V316.0"></path><path class="free" d="M350 316H800"></path><text x="0" y="18">$3,750</text><text x="0" y="348">Today</text><text x="350" y="348" text-anchor="middle">Month 7</text><text x="800" y="300" text-anchor="end">Nothing owed</text></svg></div>
+      <div class="stairs"><svg viewBox="0 0 800 380" id="stairs" role="img" aria-label="At $600 a month the balance reaches zero in month 7. Paying the $140 minimum takes until month 38."><path class="tick" d="M0 320H800"></path><path class="slow" d="M0 34.0H21.1V39.4H42.1V45.0H63.2V50.6H84.2V56.4H105.3V62.2H126.3V68.2H147.4V74.2H168.4V80.4H189.5V86.7H210.5V93.1H231.6V99.7H252.6V106.3H273.7V113.1H294.7V120.0H315.8V127.1H336.8V134.2H357.9V141.5H378.9V149.0H400.0V156.6H421.1V164.3H442.1V172.2H463.2V180.2H484.2V188.3H505.3V196.7H526.3V205.1H547.4V213.8H568.4V222.5H589.5V231.5H610.5V240.6H631.6V249.8H652.6V259.2H673.7V268.8H694.7V278.5H715.8V288.5H736.8V298.6H757.9V308.8H778.9V319.3H800.0V320.0"></path><text x="430" y="142.3">Minimum only</text><path class="owed" d="M0 34.0H21.1V74.5H42.1V115.9H63.2V158.1H84.2V201.1H105.3V244.8H126.3V289.3H147.4V320.0"></path><path class="free" d="M147.4 320H800"></path><text x="0" y="22">$3,750</text><text class="done" x="147.4" y="358">Month 7, nothing owed</text><text x="800" y="358" text-anchor="end">Month 38</text></svg></div>
     </div>
-    <div class="split">
-      <figure>
-        <img src="assets/credit-card-ledger.jpg" width="1440" height="1123" loading="lazy" alt="Credit card ledger dashboard with utilization by card, payments over six months and a payment planner">
-        <figcaption>Built-in demo data; all names and amounts are made up. The plans above come from the ledger's own planner.</figcaption>
-      </figure>
-      <div class="work">
-        <p class="what">A local-first payoff planner. It tracks balances, payments and fees, splits a monthly budget across cards, and compares payoff strategies month by month.</p>
+    <div class="work">
+      <div>
+        <p class="what">Highest rate first, or the fullest card? On these cards the order changes the total by <b id="cc-order">$4.71</b>. The amount matters far more, so the app opens with it.</p>
+        <div class="gos"><a class="go" href="Credit-Card-Payoff-Model.xlsx" download>Download the Excel model</a><a class="external" href="https://github.com/eduvrex/credit-card-ledger">App on GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
+      </div>
+      <div>
         <ul>
-          <li>Simulates avalanche, utilization-first and hybrid strategies to compare time to payoff and total interest.</li>
-          <li>One Python file with no dependencies, a SQLite database and charts drawn by hand in SVG. Data never leaves the machine.</li>
+          <li>Pick a finish date and it finds the smallest monthly payment that gets you there.</li>
+          <li>Splits each month’s payment across your cards and says why each one gets its share.</li>
+          <li>The Excel model works out the same payoff with live formulas, six payment scenarios and built-in checks.</li>
+          <li>The app runs on your own computer, and your balances stay on your machine.</li>
         </ul>
-        <p class="made">Python, SQLite, JavaScript and SVG.</p>
-        <a class="go" href="https://github.com/eduvrex/credit-card-ledger">Ledger on GitHub</a>
+        <p class="made">Python, SQLite and JavaScript, with 183 automated tests.</p>
       </div>
     </div>
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="assets/credit-card-ledger-phone.jpg" width="780" height="1610">
+        <img src="assets/credit-card-ledger.jpg" width="1920" height="887" loading="lazy" alt="The ledger app: $3,750 owed, $25 overdue, this month's $600 split between two cards with a reason for each, and three payoff orders costing $258.29, $260.03 and $263.00">
+      </picture>
+      <figcaption>The app with its built-in demo data. All names and amounts are made up.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="about band" id="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <div>
-      <p>I'm an economics student at CU Boulder, graduating in May 2027. I like problems where data meets a real decision: what to study next, how much to lift, whether a market price can be trusted.</p>
-      <p>I build with AI coding agents and spend my own time on the parts they can't do for me: deciding what's worth building, writing clear specs, and proving the result works with tests and real data.</p>
-      <p>The five projects here are open source: about 60,000 lines of code, tests included, and more than 650 automated tests.</p>
-      <dl class="know">
-        <dt>Languages</dt><dd>TypeScript, Swift, Python, SQL, R</dd>
-        <dt>Data</dt><dd>PostgreSQL, SQLite, pandas, statistical testing</dd>
-        <dt>Platforms</dt><dd>Next.js, SwiftUI, Supabase, Vercel</dd>
-        <dt>Speaks</dt><dd>English and Spanish</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="contact band" id="contact">
-  <div class="wrap">
-    <h2>Got a question? <span>Email is the fastest way to reach me.</span></h2>
-    <a class="mail" href="mailto:eduardovazquez.rex@gmail.com">eduardovazquez.rex@gmail.com</a>
-    <div class="also"><a href="https://github.com/eduvrex">GitHub</a><a id="linkedin" href="" hidden>LinkedIn</a></div>
-    <footer>© 2026 Eduardo Vazquez</footer>
-  </div>
+<section class="chapter frame" id="about" aria-labelledby="about-title">
+ <h2 id="about-title">About me</h2>
+ <div class="bio">
+  <p>I grew up between Mexico City and the U.S. and speak Spanish and English natively. Before studying economics at CU Boulder, I worked in an electrochemistry lab at the University of Oregon.</p>
+  <p>One habit I brought from the lab is looking for the test that could prove me wrong. In my <a href="#kalshi">prediction market research</a>, a pricing gap looked promising until I used the first price I could actually trade at. The gap disappeared.</p>
+  <p>I build software with AI coding tools. I decide what to measure, write the specifications and check the results against real data and automated tests.</p>
+  <dl>
+   <dt>Education</dt><dd>B.A. Economics, University of Colorado Boulder<br>Expected May 2027</dd>
+   <dt>Certificate</dt><dd>Bloomberg Market Concepts, May 2025</dd>
+   <dt>Analysis</dt><dd>Python, pandas, R, SQL, Excel, econometrics, financial modeling</dd>
+   <dt>Development</dt><dd>TypeScript, Next.js, Swift, PostgreSQL, Git</dd>
+  </dl>
+ </div>
 </section>
 </main>
-
-<script>
-const $ = id => document.getElementById(id);
-const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"});
-
-/* Personal OS: the app's demo schedule against the visitor's clock. */
-{
-  const plan = [[0, "Sleep"], [7.5, "Wake, breakfast"], [7.75, "Meditation"], [9, "Deep work"], [12.5, "Lunch, short walk"], [14, "Coursework"], [19, "Dinner"], [21.5, "Reading"], [23, "Sleep"]];
-  const clock = h => String(Math.floor(h)).padStart(2, "0") + ":" + String(Math.round(h % 1 * 60)).padStart(2, "0");
-  const mode = m => {
-    $("personal-os").dataset.mode = m;
-    $("os-shot").src = `assets/personal-os-${m}.jpg`;
-    document.querySelector(`[name=mode][value=${m}]`).checked = true;
-  };
-  const tick = () => {
-    const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
-    const at = plan.findLastIndex(p => p[0] <= h);
-    $("os-answer").textContent = plan[at][1] + ".";
-    $("os-note").textContent = `It's ${clock(h)} where you are. This is what the app's demo schedule says for now.`;
-    [...$("day").children].forEach((s, i) => s.classList.toggle("on", i === at));
-    return h;
-  };
-  const h = tick();
-  mode(h >= 7 && h < 19 ? "day" : "night");
-  setInterval(tick, 30000);
-  document.querySelectorAll("[name=mode]").forEach(r => r.addEventListener("change", () => mode(r.value)));
-}
-
-/* Adaptive RIR: same table, rounding and plates as PlanEngine.swift and GymMath.swift. */
-{
-  const MAX = 147.8, TARGET = 2, NEXT = .85, STEP = 2.5, BAR = 20, NOW = 117.5;
-  const change = left => left < TARGET ? -.02 : [0, .005, .01, .015, .02][left - TARGET] ?? .03;
-  const perSide = kg => { let r = (kg - BAR) / 2; const out = []; for (const p of [20, 15, 10, 5, 2.5, 1.25]) while (r + .001 >= p) { out.push(p); r -= p; } return out; };
-  const size = {20: [200, 44], 15: [172, 38], 10: [140, 32], 5: [104, 26], 2.5: [78, 20], 1.25: [58, 16]};
-  const draw = kg => {
-    const old = perSide(NOW), side = perSide(kg).map(p => { const i = old.indexOf(p); if (i >= 0) old.splice(i, 1); return [p, i < 0]; });
-    let s = `<rect class="steel" x="0" y="108" width="1440" height="14"/>`;
-    for (const dir of [-1, 1]) {
-      let x = 720 + dir * 330;
-      s += `<rect class="steel" x="${dir > 0 ? x - 16 : x}" y="92" width="16" height="46" rx="3"/>`;
-      x += dir * 4;
-      for (const [p, isNew] of side) { const [h, w] = size[p]; s += `<rect class="plate${isNew ? " new" : ""}" x="${dir > 0 ? x : x - w}" y="${115 - h / 2}" width="${w}" height="${h}" rx="6"/>`; x += dir * (w + 4); }
-    }
-    $("bar").innerHTML = s;
-    $("bar").setAttribute("aria-label", `Barbell loaded to ${kg} kg. Each side: ${perSide(kg).join(", ")} kg.`);
-  };
-  const show = left => {
-    const max = MAX * (1 + change(left)), kg = Math.round(max * NEXT / STEP) * STEP, d = change(left);
-    $("rir-answer").innerHTML = `${kg}<small>kg</small>`;
-    $("rir-note").textContent = `Next week is five sets of 2 at ${kg} kg. Training max ${d ? `goes from 147.8 to ${max.toFixed(1)} kg` : "stays at 147.8 kg"}. Orange plates are the ones you add.`;
-    draw(kg);
-  };
-  $("rir-pick").addEventListener("change", e => show(+e.target.value));
-  show(+document.querySelector("[name=rir]:checked").value);
-}
-
-/* Kalshi: read a dot. */
-{
-  const dots = [...document.querySelectorAll(".kx .dot")], first = $("kx-read").textContent, svg = document.querySelector(".kx .plot svg");
-  const read = e => {
-    const box = svg.getBoundingClientRect(), x = (e.clientX - box.left) / box.width * 560;
-    const near = dots.reduce((a, b) => Math.abs(b.cx.baseVal.value - x) < Math.abs(a.cx.baseVal.value - x) ? b : a);
-    dots.forEach(d => d.classList.toggle("on", d === near));
-    $("kx-read").textContent = near.dataset.t;
-  };
-  svg.addEventListener("pointermove", read);
-  svg.addEventListener("pointerdown", read);
-  svg.addEventListener("pointerleave", () => { dots.forEach(d => d.classList.remove("on")); $("kx-read").textContent = first; });
-}
-
-/* Pack simulator: the hit slot, with the weights from packSimulator.ts. */
-{
-  const odds = [["Rare", .5908], ["Double Rare", .2], ["Illustration Rare", 1 / 9], ["Ultra Rare", 1 / 21], ["Mega Attack Rare", 1 / 29], ["Special Illustration Rare", 1 / 70], ["Mega Hyper Rare", 1 / 540]];
-  const total = odds.reduce((s, o) => s + o[1], 0);
-  let opened = 0, best = 0;
-  $("rip").addEventListener("click", () => {
-    let c = Math.random() * total, i = 0;
-    while (i < odds.length - 1 && (c -= odds[i][1]) > 0) i++;
-    const share = odds[i][1] / total;
-    opened++; best = Math.max(best, i);
-    $("hit").textContent = "";
-    $("pk-answer").textContent = odds[i][0];
-    $("hit").classList.add("on");
-    $("pk-note").textContent = `${share > .3 ? `${Math.round(share * 100)}% of packs have one` : `About 1 pack in ${Math.round(1 / share)} has one`}. You've opened ${opened}${opened > 1 ? `; best so far is ${odds[best][0]}` : ""}.`;
-    $("rip").textContent = "Open another";
-  });
-}
-
-/* Ledger: month-end balances from the ledger's planner on its demo cards, highest rate first. */
-{
-  const plans = {
-    300: [523.69, 3750, 3518.75, 3282.44, 3040.96, 2794.62, 2543.81, 2288.46, 2028.49, 1763.81, 1494.33, 1219.97, 940.64, 656.26, 366.73, 72.54, 0],
-    400: [384.73, 3750, 3418.75, 3080.11, 2734.44, 2382.48, 2024.12, 1659.24, 1287.73, 909.47, 524.33, 132.63, 0],
-    600: [258.29, 3750, 3218.75, 2675.56, 2122.47, 1559.29, 985.84, 401.93, 0],
-    1000: [164.75, 3750, 2818.75, 1868.23, 900.34, 0]
-  };
-  const show = pay => {
-    const [interest, ...bal] = plans[pay], n = bal.length - 1, X = m => m * 50, Y = b => 316 - b / 3750 * 286;
-    let line = `M0 ${Y(bal[0])}`;
-    for (let m = 1; m <= n; m++) line += `H${X(m)}V${Y(bal[m]).toFixed(1)}`;
-    $("stairs").innerHTML = `<path class="tick" d="M0 316H800"/><path class="owed" d="${line}"/><path class="free" d="M${X(n)} 316H800"/>` +
-      `<text x="0" y="18">$3,750</text><text x="0" y="348">Today</text><text x="${X(n)}" y="348" text-anchor="${n > 13 ? "end" : "middle"}">Month ${n}</text>` + (n < 12 ? `<text x="800" y="300" text-anchor="end">Nothing owed</text>` : "");
-    $("stairs").setAttribute("aria-label", `At $${pay} a month, the balance falls from $3,750 to zero in ${n} months.`);
-    $("cc-answer").textContent = `${n} months.`;
-    $("cc-note").textContent = `${money(interest)} in interest, paying the highest rate first.`;
-  };
-  $("cc-pick").addEventListener("change", e => show(+e.target.value));
-  show(+document.querySelector("[name=pay]:checked").value);
-}
-</script>
+<footer id="contact">
+ <div class="frame">
+  <div class="kicker">Contact</div>
+  <h2>Let’s talk<span>.</span></h2>
+  <a class="mail external" href="mailto:eduardovazquez.rex@gmail.com">eduardovazquez.rex@gmail.com <svg aria-hidden="true"><use href="#ne"/></svg></a>
+  <div class="footer-links">
+   <a class="external" href="https://www.linkedin.com/in/eduvrex/">LinkedIn <svg aria-hidden="true"><use href="#ne"/></svg></a>
+   <a class="external" href="https://github.com/eduvrex">GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a>
+   <a class="external" href="Eduardo-Vazquez-Rex-Resume.pdf" download>Résumé <svg aria-hidden="true"><use href="#download"/></svg></a>
+   <a class="external back" href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a>
+  </div>
+ </div>
+</footer>
+<script src="flatirons.js"></script>
+<script src="terrain.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

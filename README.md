@@ -1,32 +1,29 @@
-# eduvrex.github.io
+# Eduardo Vázquez Rex
 
-Source for my portfolio at <https://eduvrex.github.io>: one static HTML page, no build step.
+A static portfolio for GitHub Pages. Open `index.html` directly or start a local preview from this directory.
 
-- `index.html` holds the page and its styles.
-- `assets/` holds screenshots of each project, taken from the real apps running on demo data.
-
-To preview locally:
-
-```bash
-python3 -m http.server 4300 --directory .
+```sh
+python3 -m http.server 4300 --bind 127.0.0.1
 ```
 
-## Design
+Visit http://127.0.0.1:4300. No build step or external scripts are required.
 
-Every project here answers one question. The page follows one rule: **color only marks the answer.**
+## Editing the site
 
-- The shell (hero, about, contact) is black on white and has no color of its own.
-- Each project gets one shape taken from its own work, one answer color, one display face and one ground. Everything else in its section is ink.
-- Every section reads in the same order: name, question, answer, then the work.
+- `index.html` contains the highlights, work history, project demonstrations, education and contact links. Each highlight links to a role by ID. Use the space-separated terms in each role’s `data-areas` to control the filters.
+- `style.css` sets the Terrain layout and the themes for individual projects. Direct links to each demonstration work, including on a fresh page load. The original `#work` link leads to the project list.
+- `site.js` runs experience navigation, filters, the mobile menu and demo interactions. The full work history remains readable without JavaScript.
+- Replace `Eduardo-Vazquez-Rex-Resume.pdf` when roles or dates change. Both résumé links use this file.
+- Space Grotesk, IBM Plex Mono, DM Sans and Newsreader are served locally with their OFL licenses in `assets/fonts/`.
+- The Personal OS section shows an invented student's budgets. The monthly totals and screenshots come from the app's own spending screen running on that data.
+- `Kalshi-Research-Memo.pdf` and `Credit-Card-Payoff-Model.xlsx` are linked from their sections. The model matches the ledger app: $600 a month clears the demo cards in 7 months with $258.29 in interest.
+- The Kalshi section draws its two charts from the repo's published reports. Its simulation is a short version of `src/research/phantom-edge.js`, so change both together.
+- The ledger section runs the payoff planner from the ledger's `app.js` on the app's demo cards. If the planner or the demo cards change, update `site.js` to match and retake `assets/credit-card-ledger.jpg` and `assets/credit-card-ledger-phone.jpg`.
 
-| Project | Question | Shape | Answer color | Display face |
-| --- | --- | --- | --- | --- |
-| Personal OS | What should I be doing now? | A day, in blocks | Pink | Fraunces |
-| Adaptive RIR | How much do I lift next? | A loaded bar | Orange | San Francisco |
-| Kalshi BTC research | Can the price be trusted? | The calibration line | Blue | Chivo Mono |
-| Pokémon pack simulator | What's in the pack? | Ten cards | Red | Bungee |
-| Credit card ledger | When does it hit zero? | A staircase to zero | Teal | Libre Baskerville |
+## Flatirons
 
-The graphics are computed, not drawn to look right. The weights follow the rules in Adaptive RIR's `PlanEngine.swift`, the price chart comes from the Kalshi calibration report, the pull rates are the ones in `packSimulator.ts`, and the payoff schedules are output from the ledger's own planner on its demo cards.
+The landscape uses a [public-domain photograph of the Flatirons by Eamuscatuli](https://commons.wikimedia.org/wiki/File:Bouldercolorado.jpg), taken near Chautauqua Park in Boulder.
 
-To add a project, find its question first, then the shape its work already has.
+- `flatirons.js` stores the smoothed skyline and shading of the main rock faces. All the data is local.
+- `terrain.js` lays curved rows of blue dots over the ridge and adjusts their spacing for smaller screens. A wave rolls across the landscape on load. Moving the pointer creates ripples, and clicking or tapping sends a larger wave across the dots.
+- A slow wave continues between interactions. The pause button freezes the landscape. Animation stops offscreen and in background tabs, and reduced motion keeps the landscape still. `assets/terrain.webp` is the static fallback. `assets/card.png` is the social preview.
