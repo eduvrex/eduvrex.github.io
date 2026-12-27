@@ -218,13 +218,13 @@
     </div>
     <div class="work">
       <div>
-        <p class="what">A finance app I built and use every day. It pulls in my bank transactions, sorts them into categories and checks each one against a monthly budget.</p>
+        <p class="what">A dashboard I use every day. Its money side pulls in my bank transactions, sorts them into categories and checks each one against a monthly budget.</p>
         <ul>
           <li>Tracks net worth across accounts and points out recurring charges and unusually large ones.</li>
-          <li>Connects to the bank through Plaid with encrypted tokens. Automated tests fail if private details could reach the home page or an export.</li>
+          <li>Connects to the bank through Plaid with encrypted tokens. Automated tests check that private entries stay off the home page and out of the export.</li>
           <li>Keeps my coursework, calendar and tasks in the same place.</li>
         </ul>
-        <p class="made">Next.js, TypeScript, PostgreSQL and Plaid, built with AI coding tools.</p>
+        <p class="made">What it does and what gets fixed is up to me. Claude Code wrote nearly all of the code, in Next.js and TypeScript, with PostgreSQL and Plaid.</p>
         <a class="go" href="https://github.com/eduvrex/personal-os">Personal OS on GitHub</a>
       </div>
       <figure>
@@ -232,7 +232,7 @@
           <source media="(max-width: 640px)" srcset="assets/personal-os-spending-phone.jpg" width="716" height="1098">
           <img src="assets/personal-os-spending.jpg" width="1296" height="1788" loading="lazy" alt="The app's spending screen: where the money went, recurring charges it noticed, and six categories with spending against budget">
         </picture>
-        <figcaption>The app’s spending screen with the same invented data.</figcaption>
+        <figcaption>The app’s spending screen with the same invented data. Amounts above are rounded to the dollar.</figcaption>
       </figure>
     </div>
   </div>
@@ -244,44 +244,44 @@
     <h2>Kalshi BTC research. <span>Did the odds match the outcomes?</span></h2>
     <div class="split">
       <div>
-        <p class="answer">Within 3 percentage points.</p>
+        <p class="answer">Within 3 points in every price range.</p>
         <div class="plot"><svg viewBox="-12 0 572 512" role="img" aria-label="Quoted price against how often it came true, for 13 price ranges. Every dot sits within 3 points of the line where the two are equal."><path class="grid" d="M44 480H516"/><text x="36" y="484" text-anchor="end">0%</text><text x="44" y="502" text-anchor="start">0%</text><path class="grid" d="M44 362H516"/><text x="36" y="366" text-anchor="end">25%</text><text x="162" y="502" text-anchor="middle">25%</text><path class="grid" d="M44 244H516"/><text x="36" y="248" text-anchor="end">50%</text><text x="280" y="502" text-anchor="middle">50%</text><path class="grid" d="M44 126H516"/><text x="36" y="130" text-anchor="end">75%</text><text x="398" y="502" text-anchor="middle">75%</text><path class="grid" d="M44 8H516"/><text x="36" y="12" text-anchor="end">100%</text><text x="516" y="502" text-anchor="end">100%</text><path class="axis" d="M44 480H516"/><path class="fair" d="M44 480L516 8"/><text x="56" y="24">How often it came true</text><text x="516" y="468" text-anchor="end">What the price said</text><circle class="dot" cx="51.3" cy="473.2" r="7" data-t="Priced at 1.5%, came true 1.4% of the time. 9,778 quotes."/><circle class="dot" cx="79.0" cy="444.7" r="7" data-t="Priced at 7%, came true 7% of the time. 3,934 quotes."/><circle class="dot" cx="103.1" cy="422.9" r="7" data-t="Priced at 13%, came true 12% of the time. 3,097 quotes."/><circle class="dot" cx="138.4" cy="385.7" r="7" data-t="Priced at 20%, came true 20% of the time. 6,637 quotes."/><circle class="dot" cx="185.9" cy="342.8" r="7" data-t="Priced at 30%, came true 29% of the time. 7,486 quotes."/><circle class="dot" cx="232.7" cy="295.1" r="7" data-t="Priced at 40%, came true 39% of the time. 8,894 quotes."/><circle class="dot" cx="279.7" cy="244.8" r="7" data-t="Priced at 50%, came true 50% of the time. 9,607 quotes."/><circle class="dot" cx="326.6" cy="193.6" r="7" data-t="Priced at 60%, came true 61% of the time. 8,720 quotes."/><circle class="dot" cx="373.7" cy="144.3" r="7" data-t="Priced at 70%, came true 71% of the time. 7,086 quotes."/><circle class="dot" cx="421.1" cy="90.4" r="7" data-t="Priced at 80%, came true 83% of the time. 6,282 quotes."/><circle class="dot" cx="457.0" cy="57.9" r="7" data-t="Priced at 88%, came true 89% of the time. 2,936 quotes."/><circle class="dot" cx="481.0" cy="35.1" r="7" data-t="Priced at 93%, came true 94% of the time. 3,883 quotes."/><circle class="dot" cx="507.8" cy="14.8" r="7" data-t="Priced at 98.3%, came true 98.5% of the time. 8,171 quotes."/></svg></div>
         <p class="read" id="kx-read" aria-live="polite">Biggest miss: contracts priced at 80% came true 83% of the time.</p>
         <p class="note">Each dot averages every one-minute quote in one price range, 86,511 in all. On the dashed line, the price was exactly right.</p>
         <details><summary>See the numbers</summary><table><thead><tr><th scope="col">Price range</th><th scope="col">Quotes</th><th scope="col">Price said</th><th scope="col">Came true</th></tr></thead><tbody><tr><td>0 to 5¢</td><td>9,778</td><td>1.5%</td><td>1.4%</td></tr><tr><td>5 to 10¢</td><td>3,934</td><td>7.4%</td><td>7.5%</td></tr><tr><td>10 to 15¢</td><td>3,097</td><td>12.5%</td><td>12.1%</td></tr><tr><td>15 to 25¢</td><td>6,637</td><td>20.0%</td><td>20.0%</td></tr><tr><td>25 to 35¢</td><td>7,486</td><td>30.1%</td><td>29.1%</td></tr><tr><td>35 to 45¢</td><td>8,894</td><td>40.0%</td><td>39.2%</td></tr><tr><td>45 to 55¢</td><td>9,607</td><td>49.9%</td><td>49.8%</td></tr><tr><td>55 to 65¢</td><td>8,720</td><td>59.9%</td><td>60.7%</td></tr><tr><td>65 to 75¢</td><td>7,086</td><td>69.9%</td><td>71.1%</td></tr><tr><td>75 to 85¢</td><td>6,282</td><td>79.9%</td><td>82.5%</td></tr><tr><td>85 to 90¢</td><td>2,936</td><td>87.5%</td><td>89.4%</td></tr><tr><td>90 to 95¢</td><td>3,883</td><td>92.6%</td><td>94.3%</td></tr><tr><td>95 to 100¢</td><td>8,171</td><td>98.3%</td><td>98.5%</td></tr></tbody></table></details>
       </div>
       <div class="work">
-        <p class="what">A contract priced at 30¢ says there’s a 30% chance. I collected the prices and results of Kalshi’s 15-minute Bitcoin markets and checked whether that was true.</p>
+        <p class="what">A contract priced at 30¢ says there’s a 30% chance. This compares 86,511 one-minute prices from Kalshi’s 15-minute Bitcoin markets with what happened, in 13 price ranges.</p>
         <ul>
           <li>Collectors for Kalshi, Coinbase, Kraken and Polymarket record order books, trades and Bitcoin prices into PostgreSQL.</li>
-          <li>A pattern only counts if it holds with each market counted once, at a price I could really have paid, with the exchange’s real fees.</li>
-          <li>My own fair-value model lost to the market’s price on dates it hadn’t seen.</li>
+          <li>Split by time left as well, 6 of 43 groups miss by more than 3 points. The worst is off by 8.8, on only 110 quotes.</li>
+          <li>A model built to beat the market’s price lost to it on later dates.</li>
         </ul>
-        <p class="made">Research and simulated trading only. Node.js, PostgreSQL and statistics.</p>
+        <p class="made">The hunches behind the tests are mine. Claude wrote most of the code and ran the tests. Simulated trading only, with Node.js and PostgreSQL.</p>
         <div class="gos"><a class="go" href="Kalshi-Research-Memo.pdf">Read the one-page memo</a><a class="external" href="https://github.com/eduvrex/kalshi-btc-research">Code and reports <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
       </div>
     </div>
     <div class="gap">
-      <h3>One gap looked like free money. <span>It came from how I measured it.</span></h3>
+      <h3>One gap looked like free money. <span>It came from how it was measured.</span></h3>
       <div class="split">
         <div>
           <fieldset>
             <legend>In 2,830 markets, a contract dipped to 15¢ or less near the end. Those contracts won 6.7% of the time, so they were worth 6.7¢. What did they cost?</legend>
-            <div class="pick" id="kx-price"><label><input type="radio" name="price" value="average" checked>Average price</label><label><input type="radio" name="price" value="first">First price</label><label><input type="radio" name="price" value="costs">With costs</label></div>
+            <div class="pick" id="kx-price"><label><input type="radio" name="price" value="average" checked>Average midpoint</label><label><input type="radio" name="price" value="first">First midpoint</label><label><input type="radio" name="price" value="costs">What you’d pay</label></div>
           </fieldset>
           <div class="plot"><svg viewBox="0 0 560 132" id="kx-ruler" role="img" aria-label="They cost 4.8 cents and were worth 6.7 cents."><path class="axis" d="M0 74H560"/><path class="worth" d="M357 34V96"/><text class="is-answer" x="357" y="22" text-anchor="middle">Worth 6.7¢</text><path class="miss" d="M91 74H357"/><g class="cost" style="transform:translateX(91px)"><circle cx="0" cy="74" r="8"/><text x="0" y="108" text-anchor="middle">Cost 4.8¢</text></g></svg></div>
           <div aria-live="polite">
             <p class="verdict" id="kx-verdict">Looks 1.9 points too cheap.</p>
-            <p class="note" id="kx-why">This averages every price while the contract was cheap. The gap is 4.7 standard errors wide, which is hard to call luck.</p>
+            <p class="note" id="kx-why">This averages the midpoint between bid and ask over every minute the contract was cheap. The gap is 4.7 standard errors wide, which is hard to call luck.</p>
           </div>
         </div>
         <div class="proof">
-          <p class="what">So I built markets where every price is exactly right, and ran the same tests.</p>
+          <p class="what">Next, the same tests were run on simulated markets where every price is exactly right.</p>
           <p>No edge can exist there. The average-price test claimed one anyway in 96% of 500 runs. A contract that recovers leaves the cheap group and one that keeps falling stays in, which drags the average down.</p>
           <div id="kx-fair" hidden>
             <dl class="runs">
-              <dt>Average price</dt><dd><span class="marks" id="kx-average"></span><b id="kx-average-n">Not run yet</b></dd>
-              <dt>First price</dt><dd><span class="marks" id="kx-first"></span><b id="kx-first-n">Not run yet</b></dd>
+              <dt>Average midpoint</dt><dd><span class="marks" id="kx-average"></span><b id="kx-average-n">Not run yet</b></dd>
+              <dt>First midpoint</dt><dd><span class="marks" id="kx-first"></span><b id="kx-first-n">Not run yet</b></dd>
             </dl>
             <button class="go" type="button" id="kx-run">Simulate 10 runs</button>
             <p class="sr" id="kx-said" aria-live="polite"></p>
@@ -302,17 +302,17 @@
         <label class="ask-pay" for="cc-pay">Three demo cards owe $3,750. How much can you pay each month?</label>
         <output class="pay" id="cc-amount" for="cc-pay">$600</output>
         <input type="range" id="cc-pay" min="140" max="1000" step="10" value="600" aria-valuetext="$600 a month">
-        <div class="ends" aria-hidden="true"><span>$140, the minimum</span><span>$1,000</span></div>
+        <div class="ends" aria-hidden="true"><span>$140, today’s minimums</span><span>$1,000</span></div>
         <div aria-live="polite">
           <p class="answer" id="cc-answer">7 months.</p>
-          <p class="note" id="cc-note">$258.29 in interest. Paying only the minimum would take 3 years 2 months and cost $1,180.89 more.</p>
+          <p class="note" id="cc-note">$258.29 in interest. Paying a fixed $140 a month would take 3 years 2 months and cost $1,180.93 more.</p>
         </div>
       </div>
-      <div class="stairs"><svg viewBox="0 0 800 380" id="stairs" role="img" aria-label="At $600 a month the balance reaches zero in month 7. Paying the $140 minimum takes until month 38."><path class="tick" d="M0 320H800"></path><path class="slow" d="M0 34.0H21.1V39.4H42.1V45.0H63.2V50.6H84.2V56.4H105.3V62.2H126.3V68.2H147.4V74.2H168.4V80.4H189.5V86.7H210.5V93.1H231.6V99.7H252.6V106.3H273.7V113.1H294.7V120.0H315.8V127.1H336.8V134.2H357.9V141.5H378.9V149.0H400.0V156.6H421.1V164.3H442.1V172.2H463.2V180.2H484.2V188.3H505.3V196.7H526.3V205.1H547.4V213.8H568.4V222.5H589.5V231.5H610.5V240.6H631.6V249.8H652.6V259.2H673.7V268.8H694.7V278.5H715.8V288.5H736.8V298.6H757.9V308.8H778.9V319.3H800.0V320.0"></path><text x="430" y="142.3">Minimum only</text><path class="owed" d="M0 34.0H21.1V74.5H42.1V115.9H63.2V158.1H84.2V201.1H105.3V244.8H126.3V289.3H147.4V320.0"></path><path class="free" d="M147.4 320H800"></path><text x="0" y="22">$3,750</text><text class="done" x="147.4" y="358">Month 7, nothing owed</text><text x="800" y="358" text-anchor="end">Month 38</text></svg></div>
+      <div class="stairs"><svg viewBox="0 0 800 380" id="stairs" role="img" aria-label="At $600 a month the balance reaches zero in month 7. Paying a fixed $140 a month takes until month 38."><path class="tick" d="M0 320H800"></path><path class="slow" d="M0 34.0H21.1V39.4H42.1V45.0H63.2V50.6H84.2V56.4H105.3V62.2H126.3V68.2H147.4V74.2H168.4V80.4H189.5V86.7H210.5V93.1H231.6V99.7H252.6V106.3H273.7V113.1H294.7V120.0H315.8V127.1H336.8V134.2H357.9V141.5H378.9V149.0H400.0V156.6H421.1V164.3H442.1V172.2H463.2V180.2H484.2V188.3H505.3V196.7H526.3V205.1H547.4V213.8H568.4V222.5H589.5V231.5H610.5V240.6H631.6V249.8H652.6V259.2H673.7V268.8H694.7V278.5H715.8V288.5H736.8V298.6H757.9V308.8H778.9V319.3H800.0V320.0"></path><text x="430" y="142.3">Fixed $140 a month</text><path class="owed" d="M0 34.0H21.1V74.5H42.1V115.9H63.2V158.1H84.2V201.1H105.3V244.8H126.3V289.3H147.4V320.0"></path><path class="free" d="M147.4 320H800"></path><text x="0" y="22">$3,750</text><text class="done" x="147.4" y="358">Month 7, nothing owed</text><text x="800" y="358" text-anchor="end">Month 38</text></svg></div>
     </div>
     <div class="work">
       <div>
-        <p class="what">Highest rate first, or the fullest card? On these cards the order changes the total by <b id="cc-order">$4.71</b>. The amount matters far more, so the app opens with it.</p>
+        <p class="what">Highest rate first, or the fullest card? On these cards the order changes the total by <b id="cc-order">$4.72</b>. The amount matters far more, so the app opens with it.</p>
         <div class="gos"><a class="go" href="Credit-Card-Payoff-Model.xlsx" download>Download the Excel model</a><a class="external" href="https://github.com/eduvrex/credit-card-ledger">App on GitHub <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
       </div>
       <div>
@@ -322,13 +322,13 @@
           <li>The Excel model works out the same payoff with live formulas, six payment scenarios and built-in checks.</li>
           <li>The app runs on your own computer, and your balances stay on your machine.</li>
         </ul>
-        <p class="made">Python, SQLite and JavaScript, with 183 automated tests.</p>
+        <p class="made">Claude wrote the code and the Excel model, in Python, SQLite and JavaScript, with 187 automated tests.</p>
       </div>
     </div>
     <figure>
       <picture>
         <source media="(max-width: 640px)" srcset="assets/credit-card-ledger-phone.jpg" width="780" height="1610">
-        <img src="assets/credit-card-ledger.jpg" width="1920" height="887" loading="lazy" alt="The ledger app: $3,750 owed, $25 overdue, this month's $600 split between two cards with a reason for each, and three payoff orders costing $258.29, $260.03 and $263.00">
+        <img src="assets/credit-card-ledger.jpg" width="1920" height="887" loading="lazy" alt="The ledger app: $3,750 owed, $25 overdue, this month's $600 split between two cards with a reason for each, and three payoff orders costing $258.29, $260.03 and $263.01">
       </picture>
       <figcaption>The app with its built-in demo data. All names and amounts are made up.</figcaption>
     </figure>
@@ -339,13 +339,13 @@
  <h2 id="about-title">About me</h2>
  <div class="bio">
   <p>I grew up between Mexico City and the U.S. and speak Spanish and English natively. Before studying economics at CU Boulder, I worked in an electrochemistry lab at the University of Oregon.</p>
-  <p>One habit I brought from the lab is looking for the test that could prove me wrong. In my <a href="#kalshi">prediction market research</a>, a pricing gap looked promising until I used the first price I could actually trade at. The gap disappeared.</p>
-  <p>I build software with AI coding tools. I decide what to measure, write the specifications and check the results against real data and automated tests.</p>
+  <p>In my <a href="#kalshi">prediction market research</a>, one pricing gap looked like free money. It disappeared once it was checked against the price a buyer would have paid.</p>
+  <p>I make these projects with Claude, an AI assistant. I bring the questions and make the main choices. Claude writes most of the code, runs much of the analysis and drafts much of the text. Each project says which parts were mine.</p>
   <dl>
    <dt>Education</dt><dd>B.A. Economics, University of Colorado Boulder<br>Expected May 2027</dd>
    <dt>Certificate</dt><dd>Bloomberg Market Concepts, May 2025</dd>
    <dt>Analysis</dt><dd>Python, pandas, R, SQL, Excel, econometrics, financial modeling</dd>
-   <dt>Development</dt><dd>TypeScript, Next.js, Swift, PostgreSQL, Git</dd>
+   <dt>Used in the projects</dt><dd>TypeScript, Next.js, Swift, PostgreSQL, Git</dd>
   </dl>
  </div>
 </section>

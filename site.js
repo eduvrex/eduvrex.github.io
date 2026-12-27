@@ -110,9 +110,9 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
 /* Kalshi: what the dipped contracts cost, measured three ways. Figures from the two published reports. */
 {
   const views = {
-    average: [4.8, "Looks 1.9 points too cheap.", "This averages every price while the contract was cheap. The gap is 4.7 standard errors wide, which is hard to call luck."],
-    first: [6.8, "Priced about right.", "This is the first price I could have acted on. It’s almost exactly what the contracts were worth."],
-    costs: [7.4, "Buying them loses 10%.", "This adds the spread and Kalshi’s fee to the first price. For every dollar put in, about 90 cents came back."]
+    average: [4.8, "Looks 1.9 points too cheap.", "This averages the midpoint between bid and ask over every minute the contract was cheap. The gap is 4.7 standard errors wide, which is hard to call luck."],
+    first: [6.8, "Priced about right.", "This is the midpoint at the first cheap quote. It’s almost exactly what the contracts were worth, but nobody can count on buying at a midpoint."],
+    costs: [7.4, "Buying them loses 10%.", "This is the next minute’s asking price plus Kalshi’s fee, for an order of 100. For every dollar put in, about 90 cents came back."]
   };
   const X = c => Math.round((c - 4.15) * 140), worth = X(6.7), svg = $("kx-ruler");
   const show = view => {
@@ -202,7 +202,7 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
     let interest = 0, left;
     const pay = (c, amount) => { const p = Math.min(cent(amount), c.owed, left); if (p > .005) { c.owed = cent(c.owed - p); left = cent(left - p); } };
     while (steps.at(-1) > .005) {
-      for (const c of cards) { const i = c.owed * c.rate / 1200; interest += i; c.owed = cent(c.owed + i); }
+      for (const c of cards) { const i = Math.round(Math.round(c.owed * 100) * c.rate / 1200 + 1e-7) / 100; interest += i; c.owed = cent(c.owed + i); }
       left = budget;
       for (const c of [...cards].sort(byRate)) pay(c, c.minimum);
       if (order !== "rate") for (const cap of [.9, .7, .5, .3]) {
@@ -224,13 +224,13 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
     $("cc-pay").setAttribute("aria-valuetext", `$${budget} a month`);
     $("cc-amount").textContent = "$" + budget.toLocaleString("en-US");
     $("cc-answer").textContent = `${time(n)}.`;
-    $("cc-note").textContent = `${money(plan.interest)} in interest. ` + (atMinimum ? "This is the minimum. Try paying a little more." : `Paying only the minimum would take ${time(SPAN)} and cost ${money(slow.interest - plan.interest)} more.`);
+    $("cc-note").textContent = `${money(plan.interest)} in interest. ` + (atMinimum ? "These are today’s minimums, held fixed. Try paying a little more." : `Paying a fixed $${MINIMUM} a month would take ${time(SPAN)} and cost ${money(slow.interest - plan.interest)} more.`);
     $("cc-order").textContent = money(Math.max(...costs) - Math.min(...costs));
     $("stairs").innerHTML = `<path class="tick" d="M0 320H800"/>` +
-      (atMinimum ? "" : `<path class="slow" d="${stairs(slow.steps)}"/>` + (n < 26 ? `<text x="430" y="${Y(slow.steps[20]) - 22}">Minimum only</text>` : "")) +
+      (atMinimum ? "" : `<path class="slow" d="${stairs(slow.steps)}"/>` + (n < 26 ? `<text x="430" y="${Y(slow.steps[20]) - 22}">Fixed $140 a month</text>` : "")) +
       `<path class="owed" d="${stairs(plan.steps)}"/><path class="free" d="M${X(n)} 320H800"/><text x="0" y="22">$3,750</text>` +
       `<text class="done" x="${wide ? 800 : X(n)}" y="358"${wide ? ` text-anchor="end"` : ""}>Month ${n}, nothing owed</text>` + (wide ? "" : `<text x="800" y="358" text-anchor="end">Month ${SPAN}</text>`);
-    $("stairs").setAttribute("aria-label", `At $${budget} a month the balance reaches zero in month ${n}. Paying the $140 minimum takes until month ${SPAN}.`);
+    $("stairs").setAttribute("aria-label", `At $${budget} a month the balance reaches zero in month ${n}. Paying a fixed $140 a month takes until month ${SPAN}.`);
   };
   $("cc-pay").addEventListener("input", show);
   show();
