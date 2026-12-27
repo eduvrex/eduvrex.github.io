@@ -35,6 +35,11 @@ function showHistory(hash) {
 historyPanel.hidden = true;
 showHistory(location.hash);
 window.addEventListener('hashchange', () => showHistory(location.hash));
+// A link to one project can load at the top of the page, because the smooth scroll gets cut off.
+window.addEventListener('load', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && scrollY < 2) target.scrollIntoView({behavior: 'instant'});
+});
 for (const link of [allRoles, closeRoles, ...document.querySelectorAll('.highlights a')]) {
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
