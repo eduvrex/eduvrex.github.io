@@ -245,8 +245,8 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
   const views = {
     near: [2.7, [-.2, 5.7], "No effect is still possible.", "The 95% range runs from −0.2% to +5.7%. The rule for a yes needed all of it above zero."],
     close: [2.8, [.7, 5], "This one alone says yes.", "The whole range is above zero, +0.7% to +5.0%. But the rule also needed the big-city check to agree, and it didn’t."],
-    trend: [2.2, [-2.4, 7.1], "Now it’s much less certain.", "New York’s rents were already speeding up compared with its neighbors’ before the law. Allowing for that widens the range to −2.4% to +7.1%."],
-    mix: [1.7, null, "It showed this before the law, too.", "A blend of big U.S. cities tracked New York’s rents closely until the law. But on two made-up start dates before it, the same check gave +1.7% and +1.9%."]
+    trend: [2.2, [-2.4, 7.1], "Now it’s much less certain.", "New York’s rents were already speeding up compared with its neighbors’ before the law. Accounting for that widens the range to −2.4% to +7.1%."],
+    mix: [1.7, null, "It showed this before the law, too.", "A blend of big U.S. cities tracked New York’s rents closely until the law. But on two arbitrary start dates before it, the same check gave +1.7% and +1.9%."]
   };
   const X = p => 190 + p * 43.3, svg = $("rl-ruler"), sign = p => (p < 0 ? "−" : "+") + Math.abs(p).toFixed(1) + "%";
   const show = view => {
