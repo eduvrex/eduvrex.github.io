@@ -195,6 +195,89 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
   $("kx-run").addEventListener("click", simulate);
 }
 
+/* Battery: yearly dollars per kilowatt from battery_model.xlsx, priced over 20 years the way the workbook does it. */
+{
+  const GROWTH = 1.0212, RETURN = 1.1049, YEARS = 20;
+  const worth = GROWTH * (1 - (GROWTH / RETURN) ** YEARS) / (RETURN - GROWTH);
+  const places = {
+    city: {built: 2006.29, upkeep: 75.55, real: 111.964, perfect: 116.172, best: 208.447},
+    west: {built: 1337.848, upkeep: 37.14, real: 51.241, perfect: 57.465, best: 106.664}
+  };
+  const why = {
+    real: "This is the average for each kilowatt from May 2021 to April 2026.",
+    perfect: "This is with every price known in advance, which nobody has.",
+    best: "This assumes the latest year’s high payments last 20 years, with the higher trading income NYISO’s consultants modeled."
+  };
+  const show = () => {
+    const place = places[document.querySelector("[name=place]:checked").value], which = document.querySelector("[name=case]:checked").value;
+    const earned = place[which], needed = place.built / worth + place.upkeep, share = earned / needed * 100;
+    const lost = place.built - (earned - place.upkeep) * worth;
+    const dollars = n => "$" + Math.round(n).toLocaleString("en-US");
+    $("bt-cell").style.setProperty("--got", share.toFixed(1) + "%");
+    $("bt-cell").setAttribute("aria-label", `A battery ${Math.round(share)}% full: it earned ${dollars(earned)} a year and needed ${dollars(needed)}.`);
+    $("bt-earned").textContent = dollars(earned);
+    $("bt-needed").textContent = dollars(needed);
+    $("bt-answer").textContent = which === "real" ? `No. It got ${Math.round(share)}% of the way.` : `Still no. ${Math.round(share)}% of the way.`;
+    $("bt-note").textContent = `${why[which]} Building it would ${which === "real" ? "have lost" : "still lose"} ${dollars(lost)} per kilowatt in today’s money.`;
+  };
+  for (const id of ["bt-place", "bt-case"]) $(id).addEventListener("change", show);
+  show();
+}
+
+/* Broker fee law: read a month off the chart. */
+{
+  const svg = $("rl-chart"), rows = svg.dataset.rows.split(" ").map(row => row.split(",")), first = $("rl-read").textContent, line = svg.querySelector(".at");
+  const read = e => {
+    const box = svg.getBoundingClientRect(), x = (e.clientX - box.left) / box.width * 612;
+    const i = Math.min(rows.length - 1, Math.max(0, Math.round((x - 44) / 560 * (rows.length - 1))));
+    const month = new Date(2023, 5 + i).toLocaleDateString("en-US", {month: "long", year: "numeric"}), at = 44 + i * 560 / (rows.length - 1);
+    line.setAttribute("d", `M${at} 8V330`);
+    line.setAttribute("visibility", "visible");
+    $("rl-read").textContent = `${month}: up ${rows[i][0]}% on the year in New York, ${rows[i][1]}% nearby.`;
+  };
+  svg.addEventListener("pointermove", read);
+  svg.addEventListener("pointerdown", read);
+  svg.addEventListener("pointerleave", () => { line.setAttribute("visibility", "hidden"); $("rl-read").textContent = first; });
+}
+
+/* Broker fee law: the same question against four comparisons, in percent. Figures from the memo. */
+{
+  const views = {
+    near: [2.7, [-.2, 5.7], "No effect is still possible.", "The 95% range runs from −0.2% to +5.7%. The rule for a yes needed all of it above zero."],
+    close: [2.8, [.7, 5], "This one alone says yes.", "The whole range is above zero, +0.7% to +5.0%. But the rule also needed the big-city check to agree, and it didn’t."],
+    trend: [2.2, [-2.4, 7.1], "Now it’s much less certain.", "New York’s rents were already speeding up compared with its neighbors’ before the law. Allowing for that widens the range to −2.4% to +7.1%."],
+    mix: [1.7, null, "It showed this before the law, too.", "A blend of big U.S. cities tracked New York’s rents closely until the law. But on two made-up start dates before it, the same check gave +1.7% and +1.9%."]
+  };
+  const X = p => 190 + p * 43.3, svg = $("rl-ruler"), sign = p => (p < 0 ? "−" : "+") + Math.abs(p).toFixed(1) + "%";
+  const show = view => {
+    const [rise, range, verdict, reason] = views[view];
+    svg.querySelector(".est").style.transform = `translateX(${X(rise)}px)`;
+    svg.querySelector(".est text").textContent = sign(rise);
+    svg.querySelector(".range").setAttribute("d", range ? `M${X(range[0])} 70H${X(range[1])}` : "");
+    svg.setAttribute("aria-label", `${sign(rise)}` + (range ? `, with a range from ${sign(range[0])} to ${sign(range[1])}.` : "."));
+    $("rl-verdict").textContent = verdict;
+    $("rl-why").textContent = reason;
+  };
+  $("rl-pick").addEventListener("change", e => show(e.target.value));
+  show(document.querySelector("[name=versus]:checked").value);
+}
+
+/* Lithium: pick a year, and see which ponds counted as wet. Yearly averages from the study's monthly tables. */
+{
+  const years = {"2007": [16.7, 41.1], "2015": [33.9, 49.6], "2025": [26.3, 219.5]}, most = [0, 1].map(i => Math.max(...Object.values(years).map(v => v[i])));
+  const show = () => {
+    const year = document.querySelector("[name=liyear]:checked").value, [ponds, exports] = years[year], wet = $("li-wet").checked;
+    for (const shot of $("li-shots").children) { shot.hidden = shot.dataset.year !== year; shot.querySelector(".wet").hidden = !wet; }
+    document.querySelectorAll("#li-bars .yr").forEach(e => e.textContent = year);
+    $("li-ponds").textContent = `${Math.round(ponds)} km²`;
+    $("li-exports").textContent = `${Math.round(exports)},000 tonnes`;
+    document.querySelectorAll("#li-bars i").forEach((bar, i) => bar.style.setProperty("--w", `${(years[year][i] / most[i] * 100).toFixed(0)}%`));
+  };
+  $("li-year").addEventListener("change", show);
+  $("li-wet").addEventListener("change", show);
+  show();
+}
+
 /* Ledger: the planner from the ledger's app.js on its demo cards, in the three orders it compares. */
 {
   const START = [[2400, 22, 80, 6000], [900, 19, 35, 4000], [450, 28, 25, 1000]], MINIMUM = 140;
@@ -239,4 +322,25 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
   };
   $("cc-pay").addEventListener("input", show);
   show();
+}
+
+/* A link can say who it is for: ?for=energy puts the closest study first and says where to start. */
+{
+  const lenses = {
+    energy: ["energy teams", ["lithium", "battery"]],
+    "real-estate": ["real estate teams", ["broker-fee", "battery"]],
+    markets: ["markets teams", ["kalshi", "lithium"]],
+    policy: ["economics and policy teams", ["broker-fee", "lithium"]]
+  };
+  const other = {consulting: "policy", economics: "policy", finance: "markets", trading: "markets", realestate: "real-estate", housing: "real-estate"};
+  const asked = (new URLSearchParams(location.search).get("for") || "").toLowerCase(), lens = lenses[other[asked] || asked];
+  if (lens) {
+    const [team, order] = lens, list = $("studies"), line = $("for");
+    const tiles = order.map(id => list.querySelector(`[data-id="${id}"]`));
+    list.prepend(...tiles);
+    const names = {battery: "the NYC battery model", "broker-fee": "the NYC broker fee study", lithium: "the lithium ponds study", kalshi: "the Kalshi research"};
+    const link = tile => { const a = document.createElement("a"); a.href = "#" + tile.dataset.id; a.textContent = names[tile.dataset.id]; return a; };
+    line.append(`For ${team}: start with `, link(tiles[0]), ", then ", link(tiles[1]), ".");
+    line.hidden = false;
+  }
 }
