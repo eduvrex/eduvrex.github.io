@@ -262,6 +262,32 @@ const money = n => n.toLocaleString("en-US", {style: "currency", currency: "USD"
   show(document.querySelector("[name=versus]:checked").value);
 }
 
+/* Reforestation credits: how a ratio and its range turn into a verdict. The five projects are invented. */
+{
+  const views = {
+    a: [1.6, [.9, 2.4], "Too uncertain to assess.", "The best guess is above 1, but the range from 0.9 to 2.4 is wide and includes 1. That doesn’t prove a problem, and it doesn’t back up the credits either."],
+    b: [2.4, [1.5, 3.4], "Credits exceed the growth seen.", "The whole range, 1.5 to 3.4, is above 1. The project was credited for more carbon than its trees can be shown to have stored."],
+    c: [.6, [.4, .9], "Credits below the growth seen.", "The whole range, 0.4 to 0.9, is below 1. That may come from normal deductions instead of a mistake."],
+    d: [1, [.9, 1.1], "Close agreement.", "The whole range, 0.9 to 1.1, sits close to 1. The satellites back up the credits."],
+    e: [null, null, "Not yet auditable.", "Trees under about five meters are hard to tell from shrubs from space. A project too young to measure gets no ratio instead of a guess."]
+  };
+  const X = r => 20 + r * 130, svg = $("cr-ruler");
+  const show = view => {
+    const [ratio, range, verdict, reason] = views[view], est = svg.querySelector(".est");
+    est.style.visibility = ratio ? "visible" : "hidden";
+    if (ratio) {
+      est.style.transform = `translateX(${X(ratio)}px)`;
+      est.querySelector("text").textContent = ratio.toFixed(1);
+    }
+    svg.querySelector(".range").setAttribute("d", range ? `M${X(range[0])} 70H${X(range[1])}` : "");
+    svg.setAttribute("aria-label", range ? `Ratio ${ratio.toFixed(1)}, with a range from ${range[0].toFixed(1)} to ${range[1].toFixed(1)}.` : "No ratio.");
+    $("cr-verdict").textContent = verdict;
+    $("cr-why").textContent = reason;
+  };
+  $("cr-pick").addEventListener("change", e => show(e.target.value));
+  show(document.querySelector("[name=credit]:checked").value);
+}
+
 /* Lithium: pick a year, and see which ponds counted as wet. Yearly averages from the study's monthly tables. */
 {
   const years = {"2007": [16.7, 41.1], "2015": [33.9, 49.6], "2025": [26.3, 219.5]}, most = [0, 1].map(i => Math.max(...Object.values(years).map(v => v[i])));

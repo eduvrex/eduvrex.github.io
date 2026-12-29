@@ -29,6 +29,7 @@ Visit http://127.0.0.1:4300. No build step or external scripts are required.
 - The battery section uses the yearly dollars per kilowatt from `battery_model.xlsx` and repeats its 20-year math in `site.js`. If the workbook changes, update both. `NYC-Battery-Memo.pdf` is the one-page write-up.
 - The broker fee section draws its chart from the study's monthly table, stored in the chart's `data-rows`. The four comparisons in `site.js` match `Broker-Fee-Law-Memo.pdf`. Rents come from the [Zillow Observed Rent Index](https://www.zillow.com/research/data/), which asks for credit wherever it is used.
 - The lithium section uses Landsat photos (courtesy of the U.S. Geological Survey) and overlays of the ponds counted as wet, in `assets/lithium-*.webp`. Its yearly figures in `site.js` and the two strips of wrong-date tests come from the study's saved results. `Lithium-Ponds-Memo.pdf` is the one-page write-up.
+- The reforestation credits section summarizes `Reforestation-Credit-Audit-Proposal.pdf`, a proposal with no results yet. Its three percentages are the published figures the proposal cites, and the five projects in its picker are invented.
 - The Kalshi section draws its two charts from the repo's published reports. Its simulation is a short version of `src/research/phantom-edge.js`, so change both together.
 - The ledger section runs the payoff planner from the ledger's `app.js` on the app's demo cards. If the planner or the demo cards change, update `site.js` to match and retake `assets/credit-card-ledger.jpg` and `assets/credit-card-ledger-phone.jpg`.
 
